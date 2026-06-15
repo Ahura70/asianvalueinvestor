@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Asia Credit Map, Refreshed — Asian Value Investor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --avi-font-display: "Cormorant Garamond","EB Garamond",Georgia,serif;
+  --avi-font-text:    "EB Garamond",Georgia,Cambria,"Times New Roman",Times,serif;
+  --avi-blush:        #FFF5F7;
+  --avi-blush-deep:   #FFF2F4;
+  --avi-white:        #FFFFFF;
+  --avi-border:       #E2E8F0;
+  --avi-ink:          #121212;
+  --avi-slate-900:    #0F172A;
+  --avi-gray-700:     #374151;
+  --avi-gray-600:     #4B5563;
+  --avi-gray-500:     #6B7280;
+  --avi-copper:       #D4A373;
+  --avi-copper-dark:  #A07855;
+  --avi-positive:     #15803D;
+  --avi-negative:     #B91C1C;
+  --avi-flat:         #6B7280;
+  --avi-paper:        #F6F0E6;
+  --avi-rule:         #D8CCBE;
+  --avi-rust:         #8B2E14;
+  --avi-gold:         #B8881E;
+  --avi-navy:         #1C2540;
+  --avi-muted:        #7A6E62;
+  --avi-radius-nav:   8px;
+  --avi-radius-pill:  999px;
+  --avi-radius-card:  6px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--avi-font-text);background:var(--avi-blush);color:var(--avi-ink);-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+
+/* HEADER */
+.hdr{position:sticky;top:0;z-index:100;background:rgba(255,242,244,0.9);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--avi-border);}
+.hdr-inner{max-width:1200px;margin:0 auto;height:72px;padding:0 32px;display:flex;align-items:center;justify-content:space-between;}
+.lockup{display:flex;align-items:center;gap:12px;}
+.lockup-mark{height:36px;width:36px;flex-shrink:0;}
+.lockup-word{font-family:var(--avi-font-display);font-weight:500;font-size:24px;line-height:1;color:var(--avi-ink);word-spacing:.14em;white-space:nowrap;letter-spacing:-.2px;}
+.lockup-word .v{color:var(--avi-slate-900);}
+.hdr-nav{display:flex;align-items:center;gap:28px;}
+.hdr-nav a{font-family:var(--avi-font-text);font-size:16px;color:var(--avi-gray-600);}
+.hdr-nav a.active{color:var(--avi-ink);font-weight:500;}
+.hdr-nav a:hover{color:var(--avi-copper-dark);}
+.btn-nav{font-family:var(--avi-font-text);font-size:14px;background:var(--avi-slate-900);color:var(--avi-blush);border:none;border-radius:var(--avi-radius-nav);padding:9px 20px;cursor:pointer;}
+
+/* INDEX BAR */
+.idxbar{background:var(--avi-blush-deep);border-bottom:1px solid var(--avi-border);}
+.idxbar-inner{max-width:1200px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;gap:32px;overflow:hidden;}
+.idx-label{font-family:var(--avi-font-text);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--avi-gray-500);font-weight:500;white-space:nowrap;flex-shrink:0;}
+.idx-list{display:flex;gap:32px;overflow:hidden;}
+.idx-cell{flex-shrink:0;}
+.idx-name{font-family:var(--avi-font-text);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--avi-gray-500);margin-bottom:3px;}
+.idx-row{display:flex;align-items:baseline;gap:8px;}
+.idx-val{font-family:var(--avi-font-text);font-size:16px;color:var(--avi-ink);font-feature-settings:"tnum" 1,"lnum" 1;}
+.delta{font-size:12px;white-space:nowrap;}
+.pos{color:var(--avi-positive);}
+.neg{color:var(--avi-negative);}
+.zero{color:var(--avi-flat);}
+
+/* ARTICLE HEADER */
+.article-hdr{max-width:740px;margin:0 auto;padding:56px 32px 40px;}
+.eyebrow{font-family:var(--avi-font-text);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--avi-gray-500);font-weight:500;display:block;margin-bottom:16px;}
+.article-h1{font-family:var(--avi-font-display);font-weight:500;font-size:48px;line-height:1.07;letter-spacing:-1px;color:var(--avi-ink);margin-bottom:18px;text-wrap:pretty;}
+.article-dek{font-family:var(--avi-font-text);font-size:20px;line-height:1.6;color:var(--avi-gray-700);margin-bottom:24px;font-style:italic;}
+.article-meta{display:flex;align-items:center;gap:20px;padding-top:20px;border-top:1px solid var(--avi-border);}
+.article-byline{font-family:var(--avi-font-text);font-size:14px;color:var(--avi-ink);font-weight:500;}
+.article-date{font-family:var(--avi-font-text);font-size:13px;color:var(--avi-gray-500);}
+.article-read{font-family:var(--avi-font-text);font-size:13px;color:var(--avi-gray-500);}
+
+/* ARTICLE BODY */
+.article-body{max-width:740px;margin:0 auto;padding:0 32px 56px;}
+.article-body p{font-family:var(--avi-font-text);font-size:19px;line-height:1.75;color:var(--avi-ink);margin-bottom:28px;}
+.article-body h2{font-family:var(--avi-font-display);font-size:28px;font-weight:500;color:var(--avi-ink);margin:44px 0 16px;letter-spacing:-.3px;line-height:1.2;}
+.article-body .inference{font-size:16px;line-height:1.65;color:var(--avi-gray-600);font-style:italic;border-left:2px solid var(--avi-rule);padding-left:20px;margin:28px 0;}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px;}
+.chip{display:inline-flex;align-items:center;padding:3px 12px;border:1px solid var(--avi-border);border-radius:var(--avi-radius-pill);font-size:12px;color:var(--avi-gray-700);background:var(--avi-white);font-family:var(--avi-font-text);}
+.chip-research{border-color:var(--avi-gold);color:var(--avi-rust);}
+
+/* DATA BOX (broadsheet surface) */
+.data-box{background:var(--avi-paper);border:1px solid var(--avi-rule);border-radius:var(--avi-radius-card);padding:28px 32px;margin:36px 0;}
+.data-box-label{font-family:var(--avi-font-text);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--avi-gold);font-weight:500;margin-bottom:16px;display:block;}
+.data-box table{width:100%;border-collapse:collapse;}
+.data-box th{font-family:var(--avi-font-text);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--avi-muted);padding:0 12px 10px 0;text-align:left;font-weight:500;border-bottom:1px solid var(--avi-rule);}
+.data-box td{font-family:var(--avi-font-text);font-size:15px;color:var(--avi-ink);padding:10px 12px 10px 0;border-bottom:1px solid rgba(216,204,190,0.4);font-feature-settings:"tnum" 1,"lnum" 1;vertical-align:top;}
+.data-box td.wide-col{color:var(--avi-rust);font-weight:500;}
+.data-box td.label-col{color:var(--avi-gray-600);font-size:14px;}
+.data-box .note{font-family:var(--avi-font-text);font-size:13px;color:var(--avi-muted);font-style:italic;margin-top:12px;line-height:1.6;}
+
+/* CHART PLACEHOLDER */
+.chart-placeholder{background:var(--avi-paper);border:1px dashed var(--avi-rule);border-radius:var(--avi-radius-card);padding:32px;margin:36px 0;text-align:center;}
+.chart-placeholder .chart-label{font-family:var(--avi-font-text);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--avi-muted);margin-bottom:8px;display:block;}
+.chart-placeholder .chart-title{font-family:var(--avi-font-display);font-size:18px;font-weight:500;color:var(--avi-ink);}
+.chart-placeholder .chart-note{font-family:var(--avi-font-text);font-size:13px;color:var(--avi-gray-500);margin-top:6px;}
+
+/* DIVIDER */
+.article-divider{max-width:740px;margin:0 auto;padding:0 32px;border:none;border-top:1px solid var(--avi-border);margin-bottom:0;}
+
+/* RELATED */
+.related{background:var(--avi-blush-deep);border-top:1px solid var(--avi-border);padding:48px 32px;}
+.related-inner{max-width:1200px;margin:0 auto;}
+.related-head{font-family:var(--avi-font-display);font-size:22px;font-weight:500;color:var(--avi-ink);margin-bottom:24px;border-bottom:1px solid var(--avi-border);padding-bottom:14px;}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.rcard{background:var(--avi-white);border:1px solid var(--avi-border);border-radius:var(--avi-radius-card);padding:24px;}
+.rcard .eyebrow{margin-bottom:8px;}
+.rcard-h{font-family:var(--avi-font-display);font-size:20px;font-weight:500;line-height:1.25;color:var(--avi-ink);margin-bottom:10px;}
+.rcard-teaser{font-family:var(--avi-font-text);font-size:14px;line-height:1.6;color:var(--avi-gray-600);margin-bottom:14px;}
+.avi-link{font-family:var(--avi-font-text);color:var(--avi-copper-dark);text-decoration:underline;text-underline-offset:2px;font-size:14px;}
+
+/* PAYWALL STRIP */
+.paywall-strip{background:var(--avi-slate-900);border-top:2px solid var(--avi-copper);padding:40px 32px;text-align:center;margin:0;}
+.paywall-strip-inner{max-width:560px;margin:0 auto;}
+.paywall-strip h3{font-family:var(--avi-font-display);font-size:28px;font-weight:500;color:var(--avi-blush);margin-bottom:10px;}
+.paywall-strip p{font-family:var(--avi-font-text);font-size:16px;color:rgba(255,245,247,0.7);line-height:1.6;margin-bottom:24px;}
+.btn-copper{font-family:var(--avi-font-text);font-size:15px;background:var(--avi-copper);color:var(--avi-slate-900);border:none;border-radius:var(--avi-radius-nav);padding:12px 28px;cursor:pointer;font-weight:500;}
+
+/* FOOTER */
+.footer{background:var(--avi-white);border-top:1px solid var(--avi-border);}
+.footer-inner{max-width:1200px;margin:0 auto;padding:40px 32px 24px;display:flex;justify-content:space-between;align-items:flex-start;gap:40px;}
+.footer-brand .footer-lockup{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+.footer-mark{height:32px;width:32px;}
+.footer-word{font-family:var(--avi-font-display);font-weight:500;font-size:19px;line-height:1;color:var(--avi-ink);word-spacing:.14em;white-space:nowrap;}
+.footer-word .v{color:var(--avi-slate-900);}
+.footer-tagline{font-family:var(--avi-font-text);font-size:14px;font-style:italic;color:var(--avi-gray-600);line-height:1.6;max-width:280px;margin-top:6px;}
+.footer-legal{font-family:var(--avi-font-text);font-size:12px;color:var(--avi-gray-500);text-align:right;padding-top:4px;}
+
+@media(max-width:768px){
+  .article-h1{font-size:34px;}
+  .article-body p{font-size:17px;}
+  .related-grid{grid-template-columns:1fr;}
+  .hdr-nav a:not(.btn-nav){display:none;}
+  .footer-inner{flex-direction:column;}
+  .data-box table{font-size:13px;}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-inner">
+    <a class="lockup" href="/">
+      <svg class="lockup-mark" viewBox="0 0 1024 1024"><path fill="#121212" fill-rule="evenodd" d="M341.17 792.50 C323.71 789.18 307.68 781.30 295.99 770.31 C277.79 753.19 269.80 733.67 269.83 706.43 C269.84 691.20 272.00 681.89 279.17 666.12 C286.69 649.58 302.23 633.88 318.34 626.55 C340.55 616.43 364.54 617.27 389.75 629.04 C395.31 631.63 396.00 632.28 396.00 634.86 C396.00 639.64 394.21 640.30 383.27 639.55 C362.61 638.13 345.99 643.24 332.70 655.08 C327.27 659.92 320.03 670.10 318.52 675.00 C318.10 676.38 317.42 677.95 317.01 678.50 C316.06 679.77 314.30 687.97 313.55 694.57 C312.78 701.37 315.18 714.45 318.34 720.68 C326.40 736.58 346.10 743.08 372.39 738.49 C388.62 735.66 384.77 737.43 526.00 667.74 C593.38 634.49 603.36 629.83 615.50 625.97 C632.27 620.65 635.65 620.00 649.92 619.35 C675.52 618.18 696.82 623.22 713.50 634.39 C741.86 653.37 755.58 689.29 747.94 724.56 C739.78 762.22 712.80 788.72 678.23 793.04 C663.39 794.89 646.02 791.72 631.55 784.51 C624.86 781.18 623.45 780.06 623.20 777.88 C622.70 773.59 625.39 771.77 630.87 772.69 C638.40 773.94 654.98 773.34 661.82 771.55 C680.78 766.62 696.16 751.88 704.16 731.00 C705.03 728.72 705.50 722.96 705.50 714.50 C705.50 702.05 705.37 701.22 702.42 695.00 C694.82 678.96 681.12 672.17 658.61 673.28 C639.66 674.22 632.30 676.92 584.34 700.58 C561.33 711.94 532.83 725.96 521.00 731.74 C509.18 737.53 485.32 749.24 468.00 757.76 C412.06 785.27 407.80 787.09 389.67 791.18 C377.81 793.85 351.97 794.56 341.17 792.50 Z M497.50 591.96 C476.26 590.47 462.36 586.36 439.50 574.84 C400.34 555.10 368.14 515.49 357.92 474.50 C348.47 436.57 352.62 401.45 370.72 366.18 C376.81 354.31 387.38 338.08 390.85 335.25 C394.39 332.37 400.00 335.15 400.00 339.79 C400.00 341.88 397.42 349.22 394.38 355.80 C389.26 366.88 385.03 384.66 383.48 401.59 C382.69 410.25 384.38 425.26 387.58 438.00 C395.68 470.20 422.85 500.91 458.14 517.75 C476.93 526.72 490.94 530.00 510.44 530.00 C526.38 530.00 534.22 528.54 549.50 522.71 C594.21 505.68 624.86 471.98 633.40 430.50 C638.51 405.66 634.96 379.85 622.48 351.00 C618.20 341.10 617.92 338.29 620.99 335.81 C625.89 331.84 627.92 333.39 638.18 349.00 C658.28 379.54 667.20 410.53 665.68 444.50 C664.65 467.39 659.93 484.44 648.63 506.00 C644.70 513.50 643.87 514.84 636.63 525.42 C631.56 532.82 615.43 549.72 606.53 556.94 C593.37 567.63 577.52 577.06 565.00 581.67 C561.42 582.98 557.60 584.44 556.50 584.91 C547.85 588.62 519.67 593.44 510.14 592.83 C508.69 592.74 503.00 592.35 497.50 591.96 Z M462.02 380.75 C453.32 371.97 445.50 356.97 441.30 341.00 C438.78 331.40 438.54 328.97 438.55 312.50 C438.55 297.12 438.89 293.12 440.86 285.00 C445.02 267.89 455.44 249.79 466.68 240.14 C472.84 234.84 484.76 228.62 492.64 226.59 C501.38 224.33 517.71 224.50 527.24 226.93 C549.86 232.72 566.50 250.16 575.97 278.00 C583.02 298.74 582.63 328.33 575.01 350.48 C570.78 362.78 559.36 380.97 554.47 383.20 C552.58 384.06 551.54 383.93 549.49 382.58 C548.06 381.65 546.65 380.25 546.35 379.48 C546.06 378.71 547.70 373.99 550.00 368.99 C555.42 357.24 557.44 346.13 556.66 332.50 C555.65 315.05 550.32 300.85 540.92 290.58 C530.00 278.66 518.03 273.87 504.25 275.91 C494.14 277.41 488.60 280.33 480.46 288.47 C468.87 300.05 463.19 313.66 462.29 332.02 C461.59 346.31 463.41 356.29 469.04 369.10 C473.24 378.64 473.24 380.73 469.04 382.98 C466.19 384.50 465.53 384.29 462.02 380.75 Z"/></svg>
+      <span class="lockup-word">Asian <span class="v">Value</span> Investor</span>
+    </a>
+    <nav class="hdr-nav">
+      <a href="/">The Brief</a>
+      <a href="#" class="active">Research</a>
+      <a href="#">Credit</a>
+      <a href="/about.html">About</a>
+      <button class="btn-nav" onclick="location.href='/subscribe.html'">Sign in</button>
+    </nav>
+  </div>
+</header>
+
+<div class="idxbar">
+  <div class="idxbar-inner">
+    <div class="idx-label">Asia &nbsp;·&nbsp; Open</div>
+    <ol class="idx-list">
+      <li class="idx-cell"><div class="idx-name">Hang Seng</div><div class="idx-row"><span class="idx-val">19,427</span><span class="delta pos">▲ +0.84%</span></div></li>
+      <li class="idx-cell"><div class="idx-name">Nikkei 225</div><div class="idx-row"><span class="idx-val">38,604</span><span class="delta neg">▼ −0.31%</span></div></li>
+      <li class="idx-cell"><div class="idx-name">STI</div><div class="idx-row"><span class="idx-val">3,388</span><span class="delta pos">▲ +0.12%</span></div></li>
+      <li class="idx-cell"><div class="idx-name">CSI 300</div><div class="idx-row"><span class="idx-val">3,820</span><span class="delta zero">— —</span></div></li>
+      <li class="idx-cell"><div class="idx-name">Kospi</div><div class="idx-row"><span class="idx-val">2,656</span><span class="delta pos">▲ +0.47%</span></div></li>
+    </ol>
+  </div>
+</div>
+
+<article>
+  <div class="article-hdr">
+    <span class="eyebrow">Research Note · Credit &nbsp;·&nbsp; 4 June 2026</span>
+    <h1 class="article-h1">The Asia Credit Map, Refreshed for the New Rate Regime.</h1>
+    <p class="article-dek">Asia IG spreads widened an average 28 basis points in Q2. Fourteen names are now trading above 300bp OAS. Where the curves moved, who priced primary, and which investment-grade credits are behaving like high yield.</p>
+    <div class="article-meta">
+      <span class="article-byline">By the AVI Credit Desk</span>
+      <span class="article-date">4 June 2026</span>
+      <span class="article-read">9 min read</span>
+    </div>
+  </div>
+
+  <div class="article-body">
+    <div class="chip-row">
+      <span class="chip chip-research">Research Note</span>
+      <span class="chip">Credit</span>
+      <span class="chip">Macro</span>
+      <span class="chip">Asia IG</span>
+    </div>
+
+    <p>Asia investment-grade spreads widened an average of 28 basis points in Q2 2026, the third consecutive quarter of net spread widening since the Federal Reserve resumed its tightening bias in late 2025. The move was not uniform. Korean industrial names widened 18bp on average. Hong Kong property credits widened 54bp. China state-owned enterprise offshore bonds — the usual anchor of stability in the index — widened just 11bp, held tight by sovereign support assumptions that the desk thinks are still largely intact.</p>
+
+    <p>Primary issuance was US$42bn in Q2 for Asia ex-Japan investment grade, down 18% from Q1's US$51bn. The slowdown was not a supply problem. Deals that came to market priced well. The issue was demand concentration: books were covered, but the cover ratios dropped. Six deals in April and May saw final orders below 2x, against a five-year Q2 average of 3.4x. Investors are still buying. They want more concession to do it.</p>
+
+    <div class="chart-placeholder">
+      <span class="chart-label">Chart 1</span>
+      <div class="chart-title">Asia IG OAS by Sector, Q1 vs Q2 2026</div>
+      <p class="chart-note">Bar chart showing spread change by sector. HK property (+54bp), Korea industrials (+18bp), China SOE (+11bp), India IG (+22bp), SE Asia financials (+31bp), Australia IG (+9bp).</p>
+    </div>
+
+    <h2>Fourteen names above 300bp</h2>
+
+    <p>The 300 basis-point OAS threshold matters because most IG mandates carry either a hard exclusion or a soft watch list trigger at that level. A bond trading above 300bp in the IG index starts attracting forced selling pressure from funds that can hold it only as long as it remains classified as investment grade by the index provider. Bloomberg and ICE use different methodologies, but both use a composite of ratings from Moody's, S&P, and Fitch. A split-rated credit rated Baa3/BB+ sits in a grey zone that both methodologies handle differently.</p>
+
+    <p>Fourteen Asia ex-Japan IG names are now trading above 300bp OAS as of the June 3 close. Twelve are in Hong Kong or mainland China property. The other two are a Singapore telecommunications holding company and a Thai energy conglomerate, both facing sector-specific earnings pressure. The Hong Kong property names are detailed in the table below.</p>
+
+    <div class="data-box">
+      <span class="data-box-label">Asia IG Names Trading Above 300bp OAS — June 3, 2026</span>
+      <table>
+        <thead>
+          <tr>
+            <th>Issuer</th>
+            <th>Rating</th>
+            <th>OAS (bp)</th>
+            <th>Δ QTD</th>
+            <th>Maturity</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>New World Development</td><td class="label-col">Baa3 / Neg</td><td class="wide-col">412</td><td class="wide-col">+47</td><td>Oct 2027</td></tr>
+          <tr><td>CK Asset Holdings</td><td class="label-col">A3 / Stable</td><td>184</td><td>+12</td><td>Nov 2028</td></tr>
+          <tr><td>Sino-Ocean Group</td><td class="label-col">B1 / Neg</td><td class="wide-col">628</td><td class="wide-col">+183</td><td>Mar 2026</td></tr>
+          <tr><td>Logan Group</td><td class="label-col">Caa1 / Neg</td><td class="wide-col">940</td><td class="wide-col">+211</td><td>Jul 2026</td></tr>
+          <tr><td>Kerry Properties</td><td class="label-col">Baa2 / Stable</td><td>267</td><td>+29</td><td>Sep 2027</td></tr>
+          <tr><td>Longfor Group</td><td class="label-col">Baa3 / Watch</td><td class="wide-col">338</td><td class="wide-col">+62</td><td>Jun 2026</td></tr>
+        </tbody>
+      </table>
+      <p class="note">[Inference] OAS data sourced from Bloomberg end-of-day composite as of 3 June 2026. Ratings reflect most recent published agency action. Delta is Q2 2026 change from 31 March close. This table is editorial context, not a recommendation to buy, sell, or hold any of these instruments.</p>
+    </div>
+
+    <div class="chart-placeholder">
+      <span class="chart-label">Chart 2</span>
+      <div class="chart-title">HK Property IG Spread Distribution, Dec 2024 to Jun 2026</div>
+      <p class="chart-note">Scatter plot showing spread widening trajectory for the six names above. Longfor and NWD show sharpest moves from Dec 2024 baseline.</p>
+    </div>
+
+    <h2>Who priced primary this quarter</h2>
+
+    <p>The fourteen deals that did close in April and May came from a narrow set of issuers: Korean banks, Indian state-owned enterprises, and two Australian financials. That concentration tells you where the bid is. Korean bank paper — particularly KB Financial and Hana Financial — priced at or inside fair value, with books 4x covered. Investors still treat Korean bank senior unsecured as a regional safe-haven, and the spread of 88bp over US Treasuries for five-year KB Financial paper is roughly in line with comparable European bank issuance.</p>
+
+    <p>India state-owned enterprise supply was US$8.4bn in Q2, led by NTPC Ltd and ONGC. Both deals priced 15–20bp wide of where they opened books, suggesting investors wanted concession but were willing to buy. The Indian IG complex has held up better than the Hong Kong property sector because the credit profile is backed by government equity stakes and the rupee has been relatively stable against the dollar this year, falling just 1.8% in Q2.</p>
+
+    <div class="chart-placeholder">
+      <span class="chart-label">Chart 3</span>
+      <div class="chart-title">Q2 Primary Issuance by Country, Asia ex-Japan IG</div>
+      <p class="chart-note">Horizontal bar chart. Korea US$16.2bn, India US$8.4bn, Australia US$7.1bn, Singapore US$5.8bn, HK US$3.2bn, Other US$1.3bn.</p>
+    </div>
+
+    <h2>Where the curves moved</h2>
+
+    <p>The steepening in Asian credit curves was the clearest structural signal of the quarter. Five-year spreads widened more than ten-year spreads across virtually every Asian IG sector. That is unusual. In a normal risk-off environment, long-end spreads move first and further. The reversal this quarter reflects two things running simultaneously: technical pressure from IG fund redemptions at the five-year bucket, and genuine credit concern concentrated in the 2026–2028 maturity wall for Hong Kong property issuers.</p>
+
+    <p>The maturity wall is real. Hong Kong and mainland Chinese property issuers have approximately US$38bn in offshore dollar bonds maturing between now and the end of 2027, according to Bloomberg data. Refinancing at current spread levels is possible only for the strongest names. For the rest, the choice is asset sales, bilateral bank lending, or default. Three names in the Sino-Ocean and Logan bracket are already in selective default or distressed exchange discussions. The IG index providers will remove them when the rating agencies act.</p>
+
+    <div class="chart-placeholder">
+      <span class="chart-label">Chart 4</span>
+      <div class="chart-title">Asia IG Curve Steepening: 5yr vs 10yr OAS, Q2 2026</div>
+      <p class="chart-note">Line chart showing 5yr spread widening outpacing 10yr widening for HK property, Korea industrials, and India IG.</p>
+    </div>
+
+    <h2>Korea: SK and the battery headwind</h2>
+
+    <p>The Korean spread widening was concentrated in two names. SK Innovation's 2028 dollar bonds widened 34bp after the company disclosed Q1 operating losses in its battery subsidiary, SK On, of KRW 490bn — wider than consensus estimates of KRW 340bn. SK On is building four new gigafactories in the US and Hungary simultaneously, and the capital consumption is running ahead of schedule. SK Innovation's parent, SK Group, has historically supported its subsidiaries through stress cycles, but the market is pricing in a higher probability that this time the group asks bondholders to share more of the adjustment.</p>
+
+    <p>Lotte Chemical widened 28bp on similar concerns about its US cracker project in Louisiana, which has faced construction delays and cost overruns. Korean industrial spread widening has been name-specific rather than systemic. The desk reads Korean financials as still clean: KB Financial and Shinhan Group both tightened slightly on the quarter as their mortgage books benefit from HIBOR-linked repricing dynamics and domestic consumer credit quality remains stable.</p>
+
+    <div class="chart-placeholder">
+      <span class="chart-label">Chart 5</span>
+      <div class="chart-title">SK Innovation vs Korean Bank Senior 2028 OAS, Jan–Jun 2026</div>
+      <p class="chart-note">Two-line chart showing divergence between SK Innovation widening (+34bp) and Korean bank tightening (−6bp avg) over the same period.</p>
+    </div>
+
+    <h2>The desk's read</h2>
+
+    <p>Asia IG as a whole is not cheap on a spread-only basis. The average OAS of 148bp compares with a ten-year median of 131bp, so the index is modestly wide of long-run fair value. The all-in yield of 5.82% is the most attractive in a decade for unlevered buyers. The problem is dispersion. The index average is distorted upward by the HY-like names sitting inside it, and the gap between the best and worst credits in the index is at its widest since 2020.</p>
+
+    <p class="inference">[Inference] The desk's working view is that the risk-reward in Asia IG is not uniformly attractive. Korean banks, Indian SOEs, and selected Australian financials offer reasonable all-in yield with manageable spread risk. Hong Kong property credits below Baa2, and names with more than 30% of their debt maturing before end-2027, carry spread risk that the current coupons do not adequately compensate. This reflects the desk's reading of available data as of the June 3 close and will be updated as new information arrives. It is not investment advice.</p>
+
+    <div class="chart-placeholder">
+      <span class="chart-label">Chart 6</span>
+      <div class="chart-title">Asia IG OAS Dispersion: 25th vs 75th Percentile, 2018–2026</div>
+      <p class="chart-note">Area chart showing inter-quartile range of Asia IG OAS widening to its broadest since 2020, with the 75th percentile driven by HK property and the 25th by Korean banks and Indian SOEs.</p>
+    </div>
+  </div>
+</article>
+
+<!-- PAYWALL STRIP -->
+<div class="paywall-strip">
+  <div class="paywall-strip-inner">
+    <h3>This is a subscriber research note.</h3>
+    <p>The full credit desk analysis, including issuer-level commentary and the desk's positioning read, is available to Subscriber and Premium members. From HK$980 per month.</p>
+    <button class="btn-copper" onclick="location.href='/subscribe.html'">Subscribe to read →</button>
+  </div>
+</div>
+
+<!-- RELATED -->
+<div class="related">
+  <div class="related-inner">
+    <div class="related-head">Related briefs</div>
+    <div class="related-grid">
+      <div class="rcard">
+        <span class="eyebrow">Brief · Credit</span>
+        <div class="rcard-h">New World Development's 2027 bonds yield 8.92% after 47 basis-point widening.</div>
+        <p class="rcard-teaser">The largest single-name move in the HK IG property credit index this month. What the CDS desk is implying about the covenants.</p>
+        <a class="avi-link" href="/briefs/nwd-credit.html">Read →</a>
+      </div>
+      <div class="rcard">
+        <span class="eyebrow">Brief · Macro</span>
+        <div class="rcard-h">HKMA sells US$8.4bn in eight sessions to defend the peg.</div>
+        <p class="rcard-teaser">The Aggregate Balance at its lowest since November 2019. What the intervention pace reveals about the carry trade and the property book.</p>
+        <a class="avi-link" href="/briefs/hkma-peg.html">Read →</a>
+      </div>
+      <div class="rcard">
+        <span class="eyebrow">Desk Note</span>
+        <div class="rcard-h">Reading the BOJ between meetings.</div>
+        <p class="rcard-teaser">Three rate-path tells from May data that did not make the press conference. The desk's working read on the July decision.</p>
+        <a class="avi-link" href="/desk/boj.html">Read →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-lockup">
+        <svg class="footer-mark" viewBox="0 0 1024 1024"><path fill="#121212" fill-rule="evenodd" d="M341.17 792.50 C323.71 789.18 307.68 781.30 295.99 770.31 C277.79 753.19 269.80 733.67 269.83 706.43 C269.84 691.20 272.00 681.89 279.17 666.12 C286.69 649.58 302.23 633.88 318.34 626.55 C340.55 616.43 364.54 617.27 389.75 629.04 C395.31 631.63 396.00 632.28 396.00 634.86 C396.00 639.64 394.21 640.30 383.27 639.55 C362.61 638.13 345.99 643.24 332.70 655.08 C327.27 659.92 320.03 670.10 318.52 675.00 C318.10 676.38 317.42 677.95 317.01 678.50 C316.06 679.77 314.30 687.97 313.55 694.57 C312.78 701.37 315.18 714.45 318.34 720.68 C326.40 736.58 346.10 743.08 372.39 738.49 C388.62 735.66 384.77 737.43 526.00 667.74 C593.38 634.49 603.36 629.83 615.50 625.97 C632.27 620.65 635.65 620.00 649.92 619.35 C675.52 618.18 696.82 623.22 713.50 634.39 C741.86 653.37 755.58 689.29 747.94 724.56 C739.78 762.22 712.80 788.72 678.23 793.04 C663.39 794.89 646.02 791.72 631.55 784.51 C624.86 781.18 623.45 780.06 623.20 777.88 C622.70 773.59 625.39 771.77 630.87 772.69 C638.40 773.94 654.98 773.34 661.82 771.55 C680.78 766.62 696.16 751.88 704.16 731.00 C705.03 728.72 705.50 722.96 705.50 714.50 C705.50 702.05 705.37 701.22 702.42 695.00 C694.82 678.96 681.12 672.17 658.61 673.28 C639.66 674.22 632.30 676.92 584.34 700.58 C561.33 711.94 532.83 725.96 521.00 731.74 C509.18 737.53 485.32 749.24 468.00 757.76 C412.06 785.27 407.80 787.09 389.67 791.18 C377.81 793.85 351.97 794.56 341.17 792.50 Z M497.50 591.96 C476.26 590.47 462.36 586.36 439.50 574.84 C400.34 555.10 368.14 515.49 357.92 474.50 C348.47 436.57 352.62 401.45 370.72 366.18 C376.81 354.31 387.38 338.08 390.85 335.25 C394.39 332.37 400.00 335.15 400.00 339.79 C400.00 341.88 397.42 349.22 394.38 355.80 C389.26 366.88 385.03 384.66 383.48 401.59 C382.69 410.25 384.38 425.26 387.58 438.00 C395.68 470.20 422.85 500.91 458.14 517.75 C476.93 526.72 490.94 530.00 510.44 530.00 C526.38 530.00 534.22 528.54 549.50 522.71 C594.21 505.68 624.86 471.98 633.40 430.50 C638.51 405.66 634.96 379.85 622.48 351.00 C618.20 341.10 617.92 338.29 620.99 335.81 C625.89 331.84 627.92 333.39 638.18 349.00 C658.28 379.54 667.20 410.53 665.68 444.50 C664.65 467.39 659.93 484.44 648.63 506.00 C644.70 513.50 643.87 514.84 636.63 525.42 C631.56 532.82 615.43 549.72 606.53 556.94 C593.37 567.63 577.52 577.06 565.00 581.67 C561.42 582.98 557.60 584.44 556.50 584.91 C547.85 588.62 519.67 593.44 510.14 592.83 C508.69 592.74 503.00 592.35 497.50 591.96 Z M462.02 380.75 C453.32 371.97 445.50 356.97 441.30 341.00 C438.78 331.40 438.54 328.97 438.55 312.50 C438.55 297.12 438.89 293.12 440.86 285.00 C445.02 267.89 455.44 249.79 466.68 240.14 C472.84 234.84 484.76 228.62 492.64 226.59 C501.38 224.33 517.71 224.50 527.24 226.93 C549.86 232.72 566.50 250.16 575.97 278.00 C583.02 298.74 582.63 328.33 575.01 350.48 C570.78 362.78 559.36 380.97 554.47 383.20 C552.58 384.06 551.54 383.93 549.49 382.58 C548.06 381.65 546.65 380.25 546.35 379.48 C546.06 378.71 547.70 373.99 550.00 368.99 C555.42 357.24 557.44 346.13 556.66 332.50 C555.65 315.05 550.32 300.85 540.92 290.58 C530.00 278.66 518.03 273.87 504.25 275.91 C494.14 277.41 488.60 280.33 480.46 288.47 C468.87 300.05 463.19 313.66 462.29 332.02 C461.59 346.31 463.41 356.29 469.04 369.10 C473.24 378.64 473.24 380.73 469.04 382.98 C466.19 384.50 465.53 384.29 462.02 380.75 Z"/></svg>
+        <div class="footer-word">Asian <span class="v">Value</span> Investor</div>
+      </div>
+      <p class="footer-tagline">Editorial finance from Asia, written for the desk that has to act on it.</p>
+    </div>
+    <div class="footer-legal">
+      <div>© 2026 Asian Value Investor Ltd. All rights reserved.</div>
+      <div>Not investment advice. Editorial only.</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

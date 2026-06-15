@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Asian Value Investor — Homepage Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+
+<style>
+/* ─────────────────────────────────────────────────────────────────────
+   ASIAN VALUE INVESTOR — Official Design System
+   Identity surface: Blush #FFF5F7 · Copper #D4A373 · Slate #0F172A
+   Type: Cormorant Garamond (display) · EB Garamond (text)
+   Broadsheet surface: Paper #F6F0E6 · Rust #8B2E14 · Gold #B8881E
+   Version: 1.0 · June 2026
+───────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* Fonts */
+  --avi-font-display: "Cormorant Garamond", "EB Garamond", Georgia, serif;
+  --avi-font-text:    "EB Garamond", Georgia, Cambria, "Times New Roman", Times, serif;
+
+  /* Identity surface (live site shell) */
+  --avi-blush:        #FFF5F7;
+  --avi-blush-deep:   #FFF2F4;
+  --avi-white:        #FFFFFF;
+  --avi-border:       #E2E8F0;
+  --avi-ink:          #121212;
+  --avi-slate-900:    #0F172A;
+  --avi-gray-700:     #374151;
+  --avi-gray-600:     #4B5563;
+  --avi-gray-500:     #6B7280;
+
+  /* Copper accent */
+  --avi-copper:       #D4A373;
+  --avi-copper-dark:  #A07855;
+
+  /* Market tape deltas */
+  --avi-positive:     #15803D;
+  --avi-negative:     #B91C1C;
+  --avi-flat:         #6B7280;
+
+  /* Broadsheet / research surface */
+  --avi-paper:        #F6F0E6;
+  --avi-rule:         #D8CCBE;
+  --avi-rust:         #8B2E14;
+  --avi-gold:         #B8881E;
+  --avi-navy:         #1C2540;
+  --avi-muted:        #7A6E62;
+
+  /* Radii */
+  --avi-radius-cta:   4px;
+  --avi-radius-nav:   8px;
+  --avi-radius-card:  6px;
+  --avi-radius-pill:  999px;
+}
+
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  font-family: var(--avi-font-text);
+  background: var(--avi-blush);
+  color: var(--avi-ink);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+
+/* ── LAYOUT ── */
+.page-inner { max-width: 1200px; margin: 0 auto; }
+
+/* ─────────────────────────────────────────────────────────────────────
+   HEADER
+───────────────────────────────────────────────────────────────────── */
+.hdr {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 242, 244, 0.9);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--avi-border);
+}
+.hdr-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 72px;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+.lockup-mark { height: 36px; width: 36px; flex-shrink: 0; }
+.lockup-word {
+  font-family: var(--avi-font-display);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--avi-ink);
+  word-spacing: 0.14em;
+  white-space: nowrap;
+  letter-spacing: -0.2px;
+}
+.lockup-word .v { color: var(--avi-slate-900); }
+
+.hdr-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.hdr-nav a {
+  font-family: var(--avi-font-text);
+  font-size: 16px;
+  color: var(--avi-gray-600);
+  transition: color 0.15s ease;
+}
+.hdr-nav a:hover { color: var(--avi-copper-dark); }
+.hdr-nav a.active { color: var(--avi-ink); border-bottom: 1px solid var(--avi-ink); padding-bottom: 1px; }
+
+.btn-nav {
+  font-family: var(--avi-font-text);
+  font-size: 14px;
+  background: var(--avi-slate-900);
+  color: var(--avi-blush);
+  border: none;
+  border-radius: var(--avi-radius-nav);
+  padding: 9px 20px;
+  cursor: pointer;
+  white-space: nowrap;
+  letter-spacing: 0.1px;
+}
+.btn-nav:hover { background: #1e2d4a; }
+
+/* ─────────────────────────────────────────────────────────────────────
+   INDEX BAR (market tape)
+───────────────────────────────────────────────────────────────────── */
+.idxbar {
+  background: var(--avi-blush-deep);
+  border-bottom: 1px solid var(--avi-border);
+}
+.idxbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  overflow: hidden;
+}
+.idx-label {
+  font-family: var(--avi-font-text);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--avi-gray-500);
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.idx-list {
+  display: flex;
+  gap: 32px;
+  overflow: hidden;
+}
+.idx-cell { flex-shrink: 0; }
+.idx-name {
+  font-family: var(--avi-font-text);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--avi-gray-500);
+  margin-bottom: 3px;
+}
+.idx-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.idx-val {
+  font-family: var(--avi-font-text);
+  font-size: 16px;
+  color: var(--avi-ink);
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+.delta { font-size: 12px; white-space: nowrap; }
+.pos   { color: var(--avi-positive); }
+.neg   { color: var(--avi-negative); }
+.zero  { color: var(--avi-flat); }
+
+/* ─────────────────────────────────────────────────────────────────────
+   HERO
+───────────────────────────────────────────────────────────────────── */
+.hero {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 72px 32px 56px;
+  border-bottom: 1px solid var(--avi-border);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+.hero-left {}
+.eyebrow {
+  font-family: var(--avi-font-text);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--avi-gray-500);
+  font-weight: 500;
+  display: block;
+  margin-bottom: 16px;
+}
+.hero-h1 {
+  font-family: var(--avi-font-display);
+  font-weight: 500;
+  font-size: 56px;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  color: var(--avi-ink);
+  margin-bottom: 24px;
+  text-wrap: pretty;
+}
+.hero-lede {
+  font-family: var(--avi-font-text);
+  font-size: 19px;
+  line-height: 1.65;
+  color: var(--avi-gray-700);
+  margin-bottom: 32px;
+}
+.ctas { display: flex; gap: 12px; }
+.btn {
+  font-family: var(--avi-font-text);
+  font-size: 15px;
+  border: 1px solid transparent;
+  border-radius: var(--avi-radius-cta);
+  padding: 11px 22px;
+  cursor: pointer;
+  white-space: nowrap;
+  letter-spacing: 0.1px;
+}
+.btn-primary { background: var(--avi-slate-900); color: var(--avi-blush); }
+.btn-primary:hover { background: #1e2d4a; }
+.btn-outline {
+  background: transparent;
+  color: var(--avi-ink);
+  border-color: var(--avi-ink);
+}
+.btn-outline:hover { background: rgba(0,0,0,0.04); }
+
+/* Hero right: featured brief card */
+.hero-right {}
+.hero-card {
+  background: var(--avi-white);
+  border: 1px solid var(--avi-border);
+  border-radius: var(--avi-radius-card);
+  padding: 28px;
+}
+.hero-card .eyebrow { margin-bottom: 10px; color: var(--avi-copper-dark); }
+.hero-card-h {
+  font-family: var(--avi-font-display);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+  color: var(--avi-ink);
+  margin-bottom: 14px;
+}
+.hero-card-body {
+  font-family: var(--avi-font-text);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--avi-gray-600);
+  margin-bottom: 20px;
+}
+.hero-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.avi-link {
+  font-family: var(--avi-font-text);
+  color: var(--avi-copper-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-size: 15px;
+}
+.avi-link:hover { color: var(--avi-rust); }
+
+/* ─────────────────────────────────────────────────────────────────────
+   SECTION WRAPPER
+───────────────────────────────────────────────────────────────────── */
+.section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 32px;
+}
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--avi-border);
+  padding-bottom: 16px;
+  margin-bottom: 32px;
+}
+.section-head-h {
+  font-family: var(--avi-font-display);
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -0.4px;
+  color: var(--avi-ink);
+  margin-top: 6px;
+  line-height: 1.1;
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+   BRIEF LIST
+───────────────────────────────────────────────────────────────────── */
+.brieflist {}
+.brief {
+  padding: 32px 0;
+  border-bottom: 1px solid var(--avi-border);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: start;
+}
+.brief-body {}
+.brief-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+.brief-date {
+  font-family: var(--avi-font-text);
+  font-size: 12px;
+  color: var(--avi-gray-500);
+  letter-spacing: 0.5px;
+}
+.brief-h {
+  font-family: var(--avi-font-display);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--avi-ink);
+  margin-bottom: 10px;
+  letter-spacing: -0.3px;
+}
+.brief-teaser {
+  font-family: var(--avi-font-text);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--avi-gray-600);
+  margin-bottom: 16px;
+}
+.chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 12px;
+  border: 1px solid var(--avi-border);
+  border-radius: var(--avi-radius-pill);
+  font-size: 12px;
+  color: var(--avi-gray-700);
+  background: var(--avi-white);
+  font-family: var(--avi-font-text);
+  letter-spacing: 0.2px;
+}
+.chip-primary { border-color: var(--avi-copper); color: var(--avi-copper-dark); background: transparent; }
+.brief-link { align-self: start; padding-top: 4px; }
+
+/* ─────────────────────────────────────────────────────────────────────
+   RESEARCH STRIP (broadsheet surface teaser)
+───────────────────────────────────────────────────────────────────── */
+.research-strip {
+  background: var(--avi-paper);
+  border-top: 1px solid var(--avi-rule);
+  border-bottom: 1px solid var(--avi-rule);
+}
+.research-strip-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 32px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 64px;
+  align-items: center;
+}
+.research-strip .eyebrow { color: var(--avi-gold); margin-bottom: 12px; }
+.pq {
+  font-family: var(--avi-font-display);
+  font-size: 26px;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--avi-navy);
+  border-left: 2px solid var(--avi-copper);
+  padding-left: 24px;
+  margin-bottom: 20px;
+  max-width: 600px;
+}
+.stat-row {
+  display: flex;
+  gap: 40px;
+}
+.stat-num {
+  font-family: var(--avi-font-display);
+  font-size: 40px;
+  font-weight: 500;
+  color: var(--avi-rust);
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-label {
+  font-family: var(--avi-font-text);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--avi-muted);
+}
+
+.research-cta {}
+.btn-rust {
+  display: block;
+  background: var(--avi-rust);
+  color: var(--avi-paper);
+  font-family: var(--avi-font-text);
+  font-size: 15px;
+  border: none;
+  border-radius: var(--avi-radius-cta);
+  padding: 12px 24px;
+  cursor: pointer;
+  white-space: nowrap;
+  margin-bottom: 10px;
+}
+.btn-rust:hover { background: #701c14; }
+.research-cta p {
+  font-family: var(--avi-font-text);
+  font-size: 13px;
+  font-style: italic;
+  color: var(--avi-muted);
+  text-align: center;
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+   CARD GRID
+───────────────────────────────────────────────────────────────────── */
+.cardgrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.card {
+  background: var(--avi-white);
+  border: 1px solid var(--avi-border);
+  border-radius: var(--avi-radius-card);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.15s ease;
+}
+.card:hover { border-color: var(--avi-copper); }
+.card .eyebrow { margin-bottom: 0; }
+.card-h {
+  font-family: var(--avi-font-display);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--avi-ink);
+  letter-spacing: -0.2px;
+}
+.card-teaser {
+  font-family: var(--avi-font-text);
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--avi-gray-600);
+  flex: 1;
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────────────────────────────────── */
+.footer {
+  background: var(--avi-white);
+  border-top: 1px solid var(--avi-border);
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 52px 32px 28px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+.footer-col .eyebrow {
+  color: var(--avi-gray-500);
+  margin-bottom: 14px;
+  display: block;
+}
+.footer-col ul li {
+  margin-bottom: 9px;
+  font-size: 15px;
+  color: var(--avi-gray-600);
+  cursor: pointer;
+}
+.footer-col ul li:hover { color: var(--avi-copper-dark); }
+
+.footer-lockup {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 8px;
+}
+.footer-mark { height: 40px; width: 40px; }
+.footer-word {
+  font-family: var(--avi-font-display);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--avi-ink);
+  word-spacing: 0.14em;
+  white-space: nowrap;
+}
+.footer-word .v { color: var(--avi-slate-900); }
+.footer-tagline {
+  font-family: var(--avi-font-text);
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--avi-gray-600);
+  margin-top: 10px;
+}
+
+.subscribe-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.subscribe-row input {
+  font-family: var(--avi-font-text);
+  font-size: 14px;
+  padding: 9px 13px;
+  background: var(--avi-blush);
+  border: 1px solid var(--avi-border);
+  border-radius: 4px;
+  flex: 1;
+  color: var(--avi-ink);
+  outline: none;
+}
+.subscribe-row input:focus { border-color: var(--avi-copper); }
+.subscribe-row button {
+  font-family: var(--avi-font-text);
+  font-size: 13px;
+  padding: 9px 15px;
+}
+
+.footer-legal {
+  border-top: 1px solid var(--avi-border);
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--avi-gray-500);
+  font-family: var(--avi-font-text);
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+   RESPONSIVE (tablet fallback)
+───────────────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 32px; }
+  .hero-right { display: none; }
+  .cardgrid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .research-strip-inner { grid-template-columns: 1fr; gap: 32px; }
+  .brief { grid-template-columns: 1fr; }
+  .brief-link { display: none; }
+  .hdr-nav a:not(.btn-nav) { display: none; }
+  .stat-row { flex-wrap: wrap; gap: 24px; }
+}
+@media (max-width: 600px) {
+  .hdr-inner { padding: 0 20px; }
+  .lockup-word { font-size: 19px; }
+  .hero { padding: 40px 20px 40px; }
+  .hero-h1 { font-size: 38px; }
+  .cardgrid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .section { padding: 36px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header class="hdr">
+  <div class="hdr-inner">
+    <a class="lockup" href="#" aria-label="Asian Value Investor home">
+      <!-- Meditator mark — proprietary AVI SVG -->
+      <svg class="lockup-mark" viewBox="0 0 1024 1024" role="img" aria-label="AVI meditator mark">
+        <path fill="#121212" fill-rule="evenodd" d="M341.17 792.50 C323.71 789.18 307.68 781.30 295.99 770.31 C277.79 753.19 269.80 733.67 269.83 706.43 C269.84 691.20 272.00 681.89 279.17 666.12 C286.69 649.58 302.23 633.88 318.34 626.55 C340.55 616.43 364.54 617.27 389.75 629.04 C395.31 631.63 396.00 632.28 396.00 634.86 C396.00 639.64 394.21 640.30 383.27 639.55 C362.61 638.13 345.99 643.24 332.70 655.08 C327.27 659.92 320.03 670.10 318.52 675.00 C318.10 676.38 317.42 677.95 317.01 678.50 C316.06 679.77 314.30 687.97 313.55 694.57 C312.78 701.37 315.18 714.45 318.34 720.68 C326.40 736.58 346.10 743.08 372.39 738.49 C388.62 735.66 384.77 737.43 526.00 667.74 C593.38 634.49 603.36 629.83 615.50 625.97 C632.27 620.65 635.65 620.00 649.92 619.35 C675.52 618.18 696.82 623.22 713.50 634.39 C741.86 653.37 755.58 689.29 747.94 724.56 C739.78 762.22 712.80 788.72 678.23 793.04 C663.39 794.89 646.02 791.72 631.55 784.51 C624.86 781.18 623.45 780.06 623.20 777.88 C622.70 773.59 625.39 771.77 630.87 772.69 C638.40 773.94 654.98 773.34 661.82 771.55 C680.78 766.62 696.16 751.88 704.16 731.00 C705.03 728.72 705.50 722.96 705.50 714.50 C705.50 702.05 705.37 701.22 702.42 695.00 C694.82 678.96 681.12 672.17 658.61 673.28 C639.66 674.22 632.30 676.92 584.34 700.58 C561.33 711.94 532.83 725.96 521.00 731.74 C509.18 737.53 485.32 749.24 468.00 757.76 C412.06 785.27 407.80 787.09 389.67 791.18 C377.81 793.85 351.97 794.56 341.17 792.50 Z M497.50 591.96 C476.26 590.47 462.36 586.36 439.50 574.84 C400.34 555.10 368.14 515.49 357.92 474.50 C348.47 436.57 352.62 401.45 370.72 366.18 C376.81 354.31 387.38 338.08 390.85 335.25 C394.39 332.37 400.00 335.15 400.00 339.79 C400.00 341.88 397.42 349.22 394.38 355.80 C389.26 366.88 385.03 384.66 383.48 401.59 C382.69 410.25 384.38 425.26 387.58 438.00 C395.68 470.20 422.85 500.91 458.14 517.75 C476.93 526.72 490.94 530.00 510.44 530.00 C526.38 530.00 534.22 528.54 549.50 522.71 C594.21 505.68 624.86 471.98 633.40 430.50 C638.51 405.66 634.96 379.85 622.48 351.00 C618.20 341.10 617.92 338.29 620.99 335.81 C625.89 331.84 627.92 333.39 638.18 349.00 C658.28 379.54 667.20 410.53 665.68 444.50 C664.65 467.39 659.93 484.44 648.63 506.00 C644.70 513.50 643.87 514.84 636.63 525.42 C631.56 532.82 615.43 549.72 606.53 556.94 C593.37 567.63 577.52 577.06 565.00 581.67 C561.42 582.98 557.60 584.44 556.50 584.91 C547.85 588.62 519.67 593.44 510.14 592.83 C508.69 592.74 503.00 592.35 497.50 591.96 Z M462.02 380.75 C453.32 371.97 445.50 356.97 441.30 341.00 C438.78 331.40 438.54 328.97 438.55 312.50 C438.55 297.12 438.89 293.12 440.86 285.00 C445.02 267.89 455.44 249.79 466.68 240.14 C472.84 234.84 484.76 228.62 492.64 226.59 C501.38 224.33 517.71 224.50 527.24 226.93 C549.86 232.72 566.50 250.16 575.97 278.00 C583.02 298.74 582.63 328.33 575.01 350.48 C570.78 362.78 559.36 380.97 554.47 383.20 C552.58 384.06 551.54 383.93 549.49 382.58 C548.06 381.65 546.65 380.25 546.35 379.48 C546.06 378.71 547.70 373.99 550.00 368.99 C555.42 357.24 557.44 346.13 556.66 332.50 C555.65 315.05 550.32 300.85 540.92 290.58 C530.00 278.66 518.03 273.87 504.25 275.91 C494.14 277.41 488.60 280.33 480.46 288.47 C468.87 300.05 463.19 313.66 462.29 332.02 C461.59 346.31 463.41 356.29 469.04 369.10 C473.24 378.64 473.24 380.73 469.04 382.98 C466.19 384.50 465.53 384.29 462.02 380.75 Z"/>
+      </svg>
+      <span class="lockup-word">Asian <span class="v">Value</span> Investor</span>
+    </a>
+    <nav class="hdr-nav" aria-label="Primary">
+      <a href="#" class="active">The Brief</a>
+      <a href="#">Research</a>
+      <a href="#">Credit</a>
+      <a href="AVI_About.html">About</a>
+      <button class="btn-nav" onclick="location.href='AVI_Subscribe.html'">Sign in</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ── INDEX BAR ── -->
+<div class="idxbar" role="region" aria-label="Asia market indices">
+  <div class="idxbar-inner">
+    <div class="idx-label">Asia &nbsp;·&nbsp; Open</div>
+    <ol class="idx-list">
+      <li class="idx-cell">
+        <div class="idx-name">Hang Seng</div>
+        <div class="idx-row">
+          <span class="idx-val">19,427</span>
+          <span class="delta pos" aria-label="Up 0.84 percent">▲ +0.84%</span>
+        </div>
+      </li>
+      <li class="idx-cell">
+        <div class="idx-name">Nikkei 225</div>
+        <div class="idx-row">
+          <span class="idx-val">38,604</span>
+          <span class="delta neg" aria-label="Down 0.31 percent">▼ −0.31%</span>
+        </div>
+      </li>
+      <li class="idx-cell">
+        <div class="idx-name">STI</div>
+        <div class="idx-row">
+          <span class="idx-val">3,388</span>
+          <span class="delta pos" aria-label="Up 0.12 percent">▲ +0.12%</span>
+        </div>
+      </li>
+      <li class="idx-cell">
+        <div class="idx-name">CSI 300</div>
+        <div class="idx-row">
+          <span class="idx-val">3,820</span>
+          <span class="delta zero" aria-label="Unchanged">— —</span>
+        </div>
+      </li>
+      <li class="idx-cell">
+        <div class="idx-name">Kospi</div>
+        <div class="idx-row">
+          <span class="idx-val">2,656</span>
+          <span class="delta pos" aria-label="Up 0.47 percent">▲ +0.47%</span>
+        </div>
+      </li>
+      <li class="idx-cell">
+        <div class="idx-name">ASX 200</div>
+        <div class="idx-row">
+          <span class="idx-val">7,912</span>
+          <span class="delta neg" aria-label="Down 0.09 percent">▼ −0.09%</span>
+        </div>
+      </li>
+    </ol>
+  </div>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero" aria-labelledby="hero-h1">
+  <div class="hero-left">
+    <span class="eyebrow">Daily Brief · 6 June 2026</span>
+    <h1 class="hero-h1" id="hero-h1">Hong Kong's peg holds — but the cost is starting to show.</h1>
+    <p class="hero-lede">Six HKMA interventions in eight sessions, US$8.4bn drawn from the Aggregate Balance, and a property book still marked at 2021 levels. The desk has been buying the dollar out of habit. The habit is getting expensive.</p>
+    <div class="ctas">
+      <button class="btn btn-primary" onclick="location.href='AVI_Brief_HKMA_Peg.html'">Read the brief</button>
+      <button class="btn btn-outline">Subscribe</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <article class="hero-card">
+      <span class="eyebrow">Editors' pick · Research</span>
+      <h2 class="hero-card-h">The Asia credit map, refreshed for the new rate regime.</h2>
+      <p class="hero-card-body">Where the curves moved, who priced primary this quarter, and which investment-grade names are starting to behave like high-yield. Six charts and one table that matters.</p>
+      <div class="hero-card-foot">
+        <div class="chip-row">
+          <span class="chip">Credit</span>
+          <span class="chip">Macro</span>
+        </div>
+        <a class="avi-link" href="AVI_Research_CreditMap.html">Open →</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ── BRIEF LIST ── -->
+<div class="section">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">The latest</span>
+      <div class="section-head-h">From the desk this week</div>
+    </div>
+    <a class="avi-link" href="#">View the archive →</a>
+  </div>
+  <ol class="brieflist">
+    <li class="brief">
+      <div class="brief-body">
+        <div class="brief-meta">
+          <span class="eyebrow" style="margin-bottom:0">Macro · Hong Kong</span>
+          <span class="brief-date">6 Jun 2026</span>
+        </div>
+        <h3 class="brief-h">Why HKMA's defence of 7.85 matters now.</h3>
+        <p class="brief-teaser">Six interventions in eight sessions, US$8.4bn drawn — and a property book still marked at 2021 levels. The mechanism that keeps the peg alive is the same one quietly draining it.</p>
+        <div class="chip-row">
+          <span class="chip">Macro</span>
+          <span class="chip">Credit</span>
+        </div>
+      </div>
+      <a class="avi-link brief-link" href="AVI_Brief_HKMA_Peg.html">Read →</a>
+    </li>
+    <li class="brief">
+      <div class="brief-body">
+        <div class="brief-meta">
+          <span class="eyebrow" style="margin-bottom:0">Equities · China</span>
+          <span class="brief-date">5 Jun 2026</span>
+        </div>
+        <h3 class="brief-h">Tencent guides Q1 ad revenue at HK$24.1bn, 6% below consensus.</h3>
+        <p class="brief-teaser">Dividend held flat for the third consecutive year. The desk reads buyback signal, not softness signal — the question is whether the street reads it the same way.</p>
+        <div class="chip-row">
+          <span class="chip">Equities</span>
+          <span class="chip chip-primary">Earnings</span>
+        </div>
+      </div>
+      <a class="avi-link brief-link" href="AVI_Brief_Tencent_Q1.html">Read →</a>
+    </li>
+    <li class="brief">
+      <div class="brief-body">
+        <div class="brief-meta">
+          <span class="eyebrow" style="margin-bottom:0">Credit · Developers</span>
+          <span class="brief-date">3 Jun 2026</span>
+        </div>
+        <h3 class="brief-h">New World Development's USD curve reprices another 47 bp.</h3>
+        <p class="brief-teaser">Senior unsecured 2027s now trade at 8.92%. Hardest-hit name in HK property credit this month. Desk note on what the CDS desk is implying about the covenants.</p>
+        <div class="chip-row">
+          <span class="chip">Credit</span>
+          <span class="chip">Hong Kong</span>
+        </div>
+      </div>
+      <a class="avi-link brief-link" href="AVI_Brief_NWD_Credit.html">Read →</a>
+    </li>
+  </ol>
+</div>
+
+<!-- ── RESEARCH STRIP (broadsheet surface) ── -->
+<div class="research-strip" role="region" aria-label="Research">
+  <div class="research-strip-inner">
+    <div>
+      <span class="eyebrow">Research</span>
+      <blockquote class="pq">"The desk that waits for consensus has already missed the trade."</blockquote>
+      <div class="stat-row">
+        <div class="stat-item">
+          <div class="stat-num">+14.2%</div>
+          <div class="stat-label">Model Portfolio YTD</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">+6.1%</div>
+          <div class="stat-label">MSCI Asia ex-Japan YTD</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">312</div>
+          <div class="stat-label">Briefs published</div>
+        </div>
+      </div>
+    </div>
+    <div class="research-cta">
+      <button class="btn-rust">Access research →</button>
+      <p>From HK$980 / month</p>
+    </div>
+  </div>
+</div>
+
+<!-- ── CARD GRID ── -->
+<div class="section">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">Research &amp; notes</span>
+      <div class="section-head-h">Working memos</div>
+    </div>
+    <a class="avi-link" href="#">All research →</a>
+  </div>
+  <div class="cardgrid">
+    <article class="card">
+      <span class="eyebrow">Research Note</span>
+      <h3 class="card-h">The Asia credit map, refreshed.</h3>
+      <p class="card-teaser">Where the curves moved, who priced primary, and which IG names are starting to behave like HY. Six charts, one table.</p>
+      <a class="avi-link" href="AVI_Research_CreditMap.html">Open the credit map →</a>
+    </article>
+    <article class="card">
+      <span class="eyebrow">Desk Note</span>
+      <h3 class="card-h">Reading the BOJ between meetings.</h3>
+      <p class="card-teaser">Three rate-path tells from May data — none of them in the press conference. The desk's working read on the July decision.</p>
+      <a class="avi-link" href="AVI_Desk_BOJ.html">Read the note →</a>
+    </article>
+    <article class="card">
+      <span class="eyebrow">Invited Memo</span>
+      <h3 class="card-h">Singapore family-office allocation, mid-cycle.</h3>
+      <p class="card-teaser">Cash at 11%, IG credit 32%, public equity 28%. A working allocation from a Singapore single-family office. Not a recommendation.</p>
+      <a class="avi-link" href="AVI_Memo_SingFO.html">Read the memo →</a>
+    </article>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer class="footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <!-- Brand -->
+      <div class="footer-col">
+        <div class="footer-lockup">
+          <svg class="footer-mark" viewBox="0 0 1024 1024" role="img" aria-label="AVI mark">
+            <path fill="#121212" fill-rule="evenodd" d="M341.17 792.50 C323.71 789.18 307.68 781.30 295.99 770.31 C277.79 753.19 269.80 733.67 269.83 706.43 C269.84 691.20 272.00 681.89 279.17 666.12 C286.69 649.58 302.23 633.88 318.34 626.55 C340.55 616.43 364.54 617.27 389.75 629.04 C395.31 631.63 396.00 632.28 396.00 634.86 C396.00 639.64 394.21 640.30 383.27 639.55 C362.61 638.13 345.99 643.24 332.70 655.08 C327.27 659.92 320.03 670.10 318.52 675.00 C318.10 676.38 317.42 677.95 317.01 678.50 C316.06 679.77 314.30 687.97 313.55 694.57 C312.78 701.37 315.18 714.45 318.34 720.68 C326.40 736.58 346.10 743.08 372.39 738.49 C388.62 735.66 384.77 737.43 526.00 667.74 C593.38 634.49 603.36 629.83 615.50 625.97 C632.27 620.65 635.65 620.00 649.92 619.35 C675.52 618.18 696.82 623.22 713.50 634.39 C741.86 653.37 755.58 689.29 747.94 724.56 C739.78 762.22 712.80 788.72 678.23 793.04 C663.39 794.89 646.02 791.72 631.55 784.51 C624.86 781.18 623.45 780.06 623.20 777.88 C622.70 773.59 625.39 771.77 630.87 772.69 C638.40 773.94 654.98 773.34 661.82 771.55 C680.78 766.62 696.16 751.88 704.16 731.00 C705.03 728.72 705.50 722.96 705.50 714.50 C705.50 702.05 705.37 701.22 702.42 695.00 C694.82 678.96 681.12 672.17 658.61 673.28 C639.66 674.22 632.30 676.92 584.34 700.58 C561.33 711.94 532.83 725.96 521.00 731.74 C509.18 737.53 485.32 749.24 468.00 757.76 C412.06 785.27 407.80 787.09 389.67 791.18 C377.81 793.85 351.97 794.56 341.17 792.50 Z M497.50 591.96 C476.26 590.47 462.36 586.36 439.50 574.84 C400.34 555.10 368.14 515.49 357.92 474.50 C348.47 436.57 352.62 401.45 370.72 366.18 C376.81 354.31 387.38 338.08 390.85 335.25 C394.39 332.37 400.00 335.15 400.00 339.79 C400.00 341.88 397.42 349.22 394.38 355.80 C389.26 366.88 385.03 384.66 383.48 401.59 C382.69 410.25 384.38 425.26 387.58 438.00 C395.68 470.20 422.85 500.91 458.14 517.75 C476.93 526.72 490.94 530.00 510.44 530.00 C526.38 530.00 534.22 528.54 549.50 522.71 C594.21 505.68 624.86 471.98 633.40 430.50 C638.51 405.66 634.96 379.85 622.48 351.00 C618.20 341.10 617.92 338.29 620.99 335.81 C625.89 331.84 627.92 333.39 638.18 349.00 C658.28 379.54 667.20 410.53 665.68 444.50 C664.65 467.39 659.93 484.44 648.63 506.00 C644.70 513.50 643.87 514.84 636.63 525.42 C631.56 532.82 615.43 549.72 606.53 556.94 C593.37 567.63 577.52 577.06 565.00 581.67 C561.42 582.98 557.60 584.44 556.50 584.91 C547.85 588.62 519.67 593.44 510.14 592.83 C508.69 592.74 503.00 592.35 497.50 591.96 Z M462.02 380.75 C453.32 371.97 445.50 356.97 441.30 341.00 C438.78 331.40 438.54 328.97 438.55 312.50 C438.55 297.12 438.89 293.12 440.86 285.00 C445.02 267.89 455.44 249.79 466.68 240.14 C472.84 234.84 484.76 228.62 492.64 226.59 C501.38 224.33 517.71 224.50 527.24 226.93 C549.86 232.72 566.50 250.16 575.97 278.00 C583.02 298.74 582.63 328.33 575.01 350.48 C570.78 362.78 559.36 380.97 554.47 383.20 C552.58 384.06 551.54 383.93 549.49 382.58 C548.06 381.65 546.65 380.25 546.35 379.48 C546.06 378.71 547.70 373.99 550.00 368.99 C555.42 357.24 557.44 346.13 556.66 332.50 C555.65 315.05 550.32 300.85 540.92 290.58 C530.00 278.66 518.03 273.87 504.25 275.91 C494.14 277.41 488.60 280.33 480.46 288.47 C468.87 300.05 463.19 313.66 462.29 332.02 C461.59 346.31 463.41 356.29 469.04 369.10 C473.24 378.64 473.24 380.73 469.04 382.98 C466.19 384.50 465.53 384.29 462.02 380.75 Z"/>
+          </svg>
+          <div class="footer-word">Asian <span class="v">Value</span> Investor</div>
+        </div>
+        <p class="footer-tagline">Editorial finance from Asia, written for the desk that has to act on it.</p>
+      </div>
+      <!-- Publication -->
+      <div class="footer-col">
+        <span class="eyebrow">Publication</span>
+        <ul>
+          <li>The Brief</li>
+          <li>Research</li>
+          <li>Credit desk</li>
+          <li>About</li>
+          <li>Archive</li>
+        </ul>
+      </div>
+      <!-- Office -->
+      <div class="footer-col">
+        <span class="eyebrow">Contact</span>
+        <ul>
+          <li>editorial@asianvalueinvestor.com</li>
+          <li>Hong Kong</li>
+          <li>Singapore</li>
+          <li>Tokyo</li>
+        </ul>
+      </div>
+      <!-- Subscribe -->
+      <div class="footer-col">
+        <span class="eyebrow">Subscribe</span>
+        <p style="font-size:14px;color:var(--avi-gray-600);line-height:1.6;font-family:var(--avi-font-text)">Five mornings a week, before the open. No noise. No affiliate links.</p>
+        <div class="subscribe-row">
+          <input type="email" placeholder="you@firm.com" aria-label="Email address" />
+          <button class="btn btn-primary">Go</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <span>© 2026 Asian Value Investor Ltd. All rights reserved.</span>
+      <span>Not investment advice. Editorial only.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

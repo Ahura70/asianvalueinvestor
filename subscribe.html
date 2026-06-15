@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Subscribe — Asian Value Investor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+<style>
+:root{--avi-font-display:"Cormorant Garamond","EB Garamond",Georgia,serif;--avi-font-text:"EB Garamond",Georgia,Cambria,"Times New Roman",Times,serif;--avi-blush:#FFF5F7;--avi-blush-deep:#FFF2F4;--avi-white:#FFFFFF;--avi-border:#E2E8F0;--avi-ink:#121212;--avi-slate-900:#0F172A;--avi-gray-700:#374151;--avi-gray-600:#4B5563;--avi-gray-500:#6B7280;--avi-copper:#D4A373;--avi-copper-dark:#A07855;--avi-paper:#F6F0E6;--avi-rule:#D8CCBE;--avi-rust:#8B2E14;--avi-gold:#B8881E;--avi-navy:#1C2540;--avi-muted:#7A6E62;--avi-positive:#15803D;--avi-radius-nav:8px;--avi-radius-card:6px;--avi-radius-pill:999px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--avi-font-text);background:var(--avi-blush);color:var(--avi-ink);-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;}ul{list-style:none;}
+.hdr{position:sticky;top:0;z-index:100;background:rgba(255,242,244,0.9);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--avi-border);}
+.hdr-inner{max-width:1200px;margin:0 auto;height:72px;padding:0 32px;display:flex;align-items:center;justify-content:space-between;}
+.lockup{display:flex;align-items:center;gap:12px;}
+.lockup-mark{height:36px;width:36px;flex-shrink:0;}
+.lockup-word{font-family:var(--avi-font-display);font-weight:500;font-size:24px;line-height:1;color:var(--avi-ink);word-spacing:.14em;white-space:nowrap;letter-spacing:-.2px;}
+.lockup-word .v{color:var(--avi-slate-900);}
+.hdr-nav{display:flex;align-items:center;gap:28px;}
+.hdr-nav a{font-family:var(--avi-font-text);font-size:16px;color:var(--avi-gray-600);}
+.btn-nav{font-family:var(--avi-font-text);font-size:14px;background:var(--avi-slate-900);color:var(--avi-blush);border:none;border-radius:var(--avi-radius-nav);padding:9px 20px;cursor:pointer;}
+/* Hero */
+.page-hero{max-width:680px;margin:0 auto;padding:64px 32px 48px;text-align:center;}
+.eyebrow{font-family:var(--avi-font-text);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--avi-gray-500);font-weight:500;display:block;margin-bottom:16px;}
+.page-h1{font-family:var(--avi-font-display);font-weight:500;font-size:48px;line-height:1.08;letter-spacing:-1px;color:var(--avi-ink);margin-bottom:20px;}
+.page-lede{font-family:var(--avi-font-text);font-size:19px;line-height:1.65;color:var(--avi-gray-700);font-style:italic;}
+/* Pricing grid */
+.pricing-wrap{max-width:1060px;margin:0 auto;padding:0 32px 64px;}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start;}
+.tier{background:var(--avi-white);border:1px solid var(--avi-border);border-radius:var(--avi-radius-card);padding:32px;}
+.tier-recommended{border-color:var(--avi-copper);border-width:2px;position:relative;}
+.rec-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--avi-copper);color:var(--avi-ink);font-family:var(--avi-font-text);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:3px 14px;border-radius:var(--avi-radius-pill);white-space:nowrap;font-weight:500;}
+.tier-name{font-family:var(--avi-font-display);font-size:26px;font-weight:500;color:var(--avi-ink);margin-bottom:6px;}
+.tier-tagline{font-family:var(--avi-font-text);font-size:14px;color:var(--avi-gray-500);font-style:italic;margin-bottom:24px;line-height:1.5;}
+.tier-price{margin-bottom:24px;}
+.price-amount{font-family:var(--avi-font-display);font-size:44px;font-weight:500;color:var(--avi-ink);line-height:1;font-feature-settings:"tnum" 1,"lnum" 1;}
+.price-period{font-family:var(--avi-font-text);font-size:14px;color:var(--avi-gray-500);margin-left:4px;}
+.tier-divider{border:none;border-top:1px solid var(--avi-border);margin:20px 0;}
+.tier-includes{font-family:var(--avi-font-text);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--avi-gray-500);margin-bottom:14px;font-weight:500;}
+.feature-list{margin-bottom:28px;}
+.feature{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;}
+.feature-check{color:var(--avi-positive);font-size:14px;flex-shrink:0;margin-top:2px;}
+.feature-text{font-family:var(--avi-font-text);font-size:15px;color:var(--avi-gray-700);line-height:1.5;}
+.btn{font-family:var(--avi-font-text);font-size:15px;border:1px solid transparent;border-radius:4px;padding:12px 0;cursor:pointer;width:100%;text-align:center;display:block;}
+.btn-slate{background:var(--avi-slate-900);color:var(--avi-blush);}
+.btn-copper{background:var(--avi-copper);color:var(--avi-ink);}
+.btn-outline{background:transparent;color:var(--avi-ink);border-color:var(--avi-border);}
+/* Guarantee strip */
+.guarantee{background:var(--avi-paper);border-top:1px solid var(--avi-rule);border-bottom:1px solid var(--avi-rule);padding:32px;}
+.guarantee-inner{max-width:680px;margin:0 auto;text-align:center;}
+.guarantee-inner h3{font-family:var(--avi-font-display);font-size:26px;font-weight:500;color:var(--avi-navy);margin-bottom:12px;}
+.guarantee-inner p{font-family:var(--avi-font-text);font-size:16px;line-height:1.65;color:var(--avi-muted);}
+/* FAQ */
+.faq{max-width:680px;margin:0 auto;padding:56px 32px;}
+.faq h2{font-family:var(--avi-font-display);font-size:32px;font-weight:500;color:var(--avi-ink);margin-bottom:32px;letter-spacing:-.3px;}
+.faq-item{border-bottom:1px solid var(--avi-border);padding:20px 0;}
+.faq-item:last-child{border-bottom:none;}
+.faq-q{font-family:var(--avi-font-display);font-size:19px;font-weight:500;color:var(--avi-ink);margin-bottom:10px;}
+.faq-a{font-family:var(--avi-font-text);font-size:16px;line-height:1.65;color:var(--avi-gray-600);}
+/* Footer */
+.footer{background:var(--avi-white);border-top:1px solid var(--avi-border);}
+.footer-inner{max-width:1200px;margin:0 auto;padding:40px 32px 24px;display:flex;justify-content:space-between;align-items:flex-start;gap:40px;}
+.footer-brand .footer-lockup{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+.footer-mark{height:32px;width:32px;}
+.footer-word{font-family:var(--avi-font-display);font-weight:500;font-size:19px;line-height:1;color:var(--avi-ink);word-spacing:.14em;white-space:nowrap;}
+.footer-word .v{color:var(--avi-slate-900);}
+.footer-tagline{font-family:var(--avi-font-text);font-size:14px;font-style:italic;color:var(--avi-gray-600);line-height:1.6;max-width:280px;margin-top:6px;}
+.footer-legal{font-family:var(--avi-font-text);font-size:12px;color:var(--avi-gray-500);text-align:right;}
+@media(max-width:900px){.pricing-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto;}.hdr-nav a:not(.btn-nav){display:none;}.footer-inner{flex-direction:column;}}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-inner">
+    <a class="lockup" href="/">
+      <svg class="lockup-mark" viewBox="0 0 1024 1024"><path fill="#121212" fill-rule="evenodd" d="M341.17 792.50 C323.71 789.18 307.68 781.30 295.99 770.31 C277.79 753.19 269.80 733.67 269.83 706.43 C269.84 691.20 272.00 681.89 279.17 666.12 C286.69 649.58 302.23 633.88 318.34 626.55 C340.55 616.43 364.54 617.27 389.75 629.04 C395.31 631.63 396.00 632.28 396.00 634.86 C396.00 639.64 394.21 640.30 383.27 639.55 C362.61 638.13 345.99 643.24 332.70 655.08 C327.27 659.92 320.03 670.10 318.52 675.00 C318.10 676.38 317.42 677.95 317.01 678.50 C316.06 679.77 314.30 687.97 313.55 694.57 C312.78 701.37 315.18 714.45 318.34 720.68 C326.40 736.58 346.10 743.08 372.39 738.49 C388.62 735.66 384.77 737.43 526.00 667.74 C593.38 634.49 603.36 629.83 615.50 625.97 C632.27 620.65 635.65 620.00 649.92 619.35 C675.52 618.18 696.82 623.22 713.50 634.39 C741.86 653.37 755.58 689.29 747.94 724.56 C739.78 762.22 712.80 788.72 678.23 793.04 C663.39 794.89 646.02 791.72 631.55 784.51 C624.86 781.18 623.45 780.06 623.20 777.88 C622.70 773.59 625.39 771.77 630.87 772.69 C638.40 773.94 654.98 773.34 661.82 771.55 C680.78 766.62 696.16 751.88 704.16 731.00 C705.03 728.72 705.50 722.96 705.50 714.50 C705.50 702.05 705.37 701.22 702.42 695.00 C694.82 678.96 681.12 672.17 658.61 673.28 C639.66 674.22 632.30 676.92 584.34 700.58 C561.33 711.94 532.83 725.96 521.00 731.74 C509.18 737.53 485.32 749.24 468.00 757.76 C412.06 785.27 407.80 787.09 389.67 791.18 C377.81 793.85 351.97 794.56 341.17 792.50 Z M497.50 591.96 C476.26 590.47 462.36 586.36 439.50 574.84 C400.34 555.10 368.14 515.49 357.92 474.50 C348.47 436.57 352.62 401.45 370.72 366.18 C376.81 354.31 387.38 338.08 390.85 335.25 C394.39 332.37 400.00 335.15 400.00 339.79 C400.00 341.88 397.42 349.22 394.38 355.80 C389.26 366.88 385.03 384.66 383.48 401.59 C382.69 410.25 384.38 425.26 387.58 438.00 C395.68 470.20 422.85 500.91 458.14 517.75 C476.93 526.72 490.94 530.00 510.44 530.00 C526.38 530.00 534.22 528.54 549.50 522.71 C594.21 505.68 624.86 471.98 633.40 430.50 C638.51 405.66 634.96 379.85 622.48 351.00 C618.20 341.10 617.92 338.29 620.99 335.81 C625.89 331.84 627.92 333.39 638.18 349.00 C658.28 379.54 667.20 410.53 665.68 444.50 C664.65 467.39 659.93 484.44 648.63 506.00 C644.70 513.50 643.87 514.84 636.63 525.42 C631.56 532.82 615.43 549.72 606.53 556.94 C593.37 567.63 577.52 577.06 565.00 581.67 C561.42 582.98 557.60 584.44 556.50 584.91 C547.85 588.62 519.67 593.44 510.14 592.83 C508.69 592.74 503.00 592.35 497.50 591.96 Z M462.02 380.75 C453.32 371.97 445.50 356.97 441.30 341.00 C438.78 331.40 438.54 328.97 438.55 312.50 C438.55 297.12 438.89 293.12 440.86 285.00 C445.02 267.89 455.44 249.79 466.68 240.14 C472.84 234.84 484.76 228.62 492.64 226.59 C501.38 224.33 517.71 224.50 527.24 226.93 C549.86 232.72 566.50 250.16 575.97 278.00 C583.02 298.74 582.63 328.33 575.01 350.48 C570.78 362.78 559.36 380.97 554.47 383.20 C552.58 384.06 551.54 383.93 549.49 382.58 C548.06 381.65 546.65 380.25 546.35 379.48 C546.06 378.71 547.70 373.99 550.00 368.99 C555.42 357.24 557.44 346.13 556.66 332.50 C555.65 315.05 550.32 300.85 540.92 290.58 C530.00 278.66 518.03 273.87 504.25 275.91 C494.14 277.41 488.60 280.33 480.46 288.47 C468.87 300.05 463.19 313.66 462.29 332.02 C461.59 346.31 463.41 356.29 469.04 369.10 C473.24 378.64 473.24 380.73 469.04 382.98 C466.19 384.50 465.53 384.29 462.02 380.75 Z"/></svg>
+      <span class="lockup-word">Asian <span class="v">Value</span> Investor</span>
+    </a>
+    <nav class="hdr-nav">
+      <a href="/">The Brief</a>
+      <a href="#">Research</a>
+      <a href="#">Credit</a>
+      <a href="/about.html">About</a>
+      <button class="btn-nav">Sign in</button>
+    </nav>
+  </div>
+</header>
+
+<div class="page-hero">
+  <span class="eyebrow">Pricing</span>
+  <h1 class="page-h1">Five mornings a week, before the open.</h1>
+  <p class="page-lede">No advertising. No sponsored content. No affiliate relationships. The analysis pays for itself through subscriptions, and nothing else.</p>
+</div>
+
+<div class="pricing-wrap">
+  <div class="pricing-grid">
+
+    <!-- FREE -->
+    <div class="tier">
+      <div class="tier-name">Free</div>
+      <p class="tier-tagline">One brief per week, Monday only. No paywall on the lead paragraph.</p>
+      <div class="tier-price">
+        <span class="price-amount">HK$0</span>
+        <span class="price-period">/ month</span>
+      </div>
+      <hr class="tier-divider" />
+      <div class="tier-includes">What's included</div>
+      <div class="feature-list">
+        <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Monday brief, lead paragraph only</span></div>
+        <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Weekly Asia markets summary via email</span></div>
+        <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Access to the last 3 free-tier briefs</span></div>
+      </div>
+      <button class="btn btn-outline">Start free</button>
+    </div>
+
+    <!-- SUBSCRIBER (recommended) -->
+    <div class="tier tier-recommended">
+      <div class="rec-badge">Most popular</div>
+      <div class="tier-name">Subscriber</div>
+      <p class="tier-tagline">The full Brief, five mornings a week, plus access to the complete archive.</p>
+      <div class="tier-price">
+        <span class="price-amount">HK$980</span>
+        <span class="price-period">/ month</span>
+      </div>
+      <hr class="tier-divider" />
+      <div class="tier-includes">What's included</div>
+      <div class="feature-list">
+        <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Full Brief, Monday to Friday, by 8am HKT</span></div>
+        <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Complete archive — every brief since launch</span></div>
+        <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Earnings recaps and data tables</span></div>
+        <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Asia index tape on every page</span></div>
+        <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Cancel anytime, no notice required</span></div>
+      </div>
+      <button class="btn btn-copper">Subscribe — HK$980 / mo</button>
+    </div>
+
+    <!-- PREMIUM -->
+    <div class="tier">
+      <div class="tier-name">Premium</div>
+      <p class="tier-tagline">Everything in Subscriber, plus research notes, the credit desk, and direct editorial access.</p>
+      <div class="tier-price">
+        <span class="price-amount">HK$2,800</span>
+        <span class="price-period">/ month</span>
+      </div>
+      <hr class="tier-divider" />
+      <div class="tier-includes">What's included</div>
+      <div class="feature-list">
+        <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Everything in Subscriber</span></div>
+        <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Research notes and working memos</span></div>
+        <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Credit desk coverage: spreads, CDS, covenants</span></div>
+        <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Invited memos from practitioners</span></div>
+        <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Direct email access to the editorial desk</span></div>
+        <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Annual subscription option (2 months free)</span></div>
+      </div>
+      <button class="btn btn-slate">Subscribe — HK$2,800 / mo</button>
+    </div>
+
+  </div>
+</div>
+
+<div class="guarantee">
+  <div class="guarantee-inner">
+    <h3>Two-week trial, no questions asked.</h3>
+    <p>Subscribe to any paid tier and read for fourteen days. If AVI is not what you expected, email us and we will refund the first month in full. We have never had a refund request we disagreed with.</p>
+  </div>
+</div>
+
+<div class="faq">
+  <h2>Common questions</h2>
+
+  <div class="faq-item">
+    <div class="faq-q">What time does the Brief go out?</div>
+    <div class="faq-a">By 8am Hong Kong time, Monday to Friday. On Hong Kong public holidays, publication is paused. If a brief is delayed for any reason, subscribers receive a notice by 7:45am.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">Can I subscribe on behalf of a team or institution?</div>
+    <div class="faq-a">Yes. Group subscriptions (five or more seats) are available at a negotiated rate. Email subscriptions@asianvalueinvestor.com with the number of seats and we will respond within one business day.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">How is the subscription billed?</div>
+    <div class="faq-a">Monthly, via Stripe. All major credit and debit cards accepted. Bank transfer available on annual Premium plans. Receipts are issued automatically.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">Is AVI regulated as an investment adviser?</div>
+    <div class="faq-a">No. AVI is a financial news publication, not a licensed investment adviser. Nothing published under the AVI name constitutes investment advice, a solicitation to trade, or a recommendation to buy or sell any security. Subscribers are responsible for their own investment decisions.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">Can I cancel at any time?</div>
+    <div class="faq-a">Yes. Cancel from your account page or by emailing subscriptions@asianvalueinvestor.com. Cancellation takes effect at the end of the current billing period. No notice period required.</div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-lockup">
+        <svg class="footer-mark" viewBox="0 0 1024 1024"><path fill="#121212" fill-rule="evenodd" d="M341.17 792.50 C323.71 789.18 307.68 781.30 295.99 770.31 C277.79 753.19 269.80 733.67 269.83 706.43 C269.84 691.20 272.00 681.89 279.17 666.12 C286.69 649.58 302.23 633.88 318.34 626.55 C340.55 616.43 364.54 617.27 389.75 629.04 C395.31 631.63 396.00 632.28 396.00 634.86 C396.00 639.64 394.21 640.30 383.27 639.55 C362.61 638.13 345.99 643.24 332.70 655.08 C327.27 659.92 320.03 670.10 318.52 675.00 C318.10 676.38 317.42 677.95 317.01 678.50 C316.06 679.77 314.30 687.97 313.55 694.57 C312.78 701.37 315.18 714.45 318.34 720.68 C326.40 736.58 346.10 743.08 372.39 738.49 C388.62 735.66 384.77 737.43 526.00 667.74 C593.38 634.49 603.36 629.83 615.50 625.97 C632.27 620.65 635.65 620.00 649.92 619.35 C675.52 618.18 696.82 623.22 713.50 634.39 C741.86 653.37 755.58 689.29 747.94 724.56 C739.78 762.22 712.80 788.72 678.23 793.04 C663.39 794.89 646.02 791.72 631.55 784.51 C624.86 781.18 623.45 780.06 623.20 777.88 C622.70 773.59 625.39 771.77 630.87 772.69 C638.40 773.94 654.98 773.34 661.82 771.55 C680.78 766.62 696.16 751.88 704.16 731.00 C705.03 728.72 705.50 722.96 705.50 714.50 C705.50 702.05 705.37 701.22 702.42 695.00 C694.82 678.96 681.12 672.17 658.61 673.28 C639.66 674.22 632.30 676.92 584.34 700.58 C561.33 711.94 532.83 725.96 521.00 731.74 C509.18 737.53 485.32 749.24 468.00 757.76 C412.06 785.27 407.80 787.09 389.67 791.18 C377.81 793.85 351.97 794.56 341.17 792.50 Z M497.50 591.96 C476.26 590.47 462.36 586.36 439.50 574.84 C400.34 555.10 368.14 515.49 357.92 474.50 C348.47 436.57 352.62 401.45 370.72 366.18 C376.81 354.31 387.38 338.08 390.85 335.25 C394.39 332.37 400.00 335.15 400.00 339.79 C400.00 341.88 397.42 349.22 394.38 355.80 C389.26 366.88 385.03 384.66 383.48 401.59 C382.69 410.25 384.38 425.26 387.58 438.00 C395.68 470.20 422.85 500.91 458.14 517.75 C476.93 526.72 490.94 530.00 510.44 530.00 C526.38 530.00 534.22 528.54 549.50 522.71 C594.21 505.68 624.86 471.98 633.40 430.50 C638.51 405.66 634.96 379.85 622.48 351.00 C618.20 341.10 617.92 338.29 620.99 335.81 C625.89 331.84 627.92 333.39 638.18 349.00 C658.28 379.54 667.20 410.53 665.68 444.50 C664.65 467.39 659.93 484.44 648.63 506.00 C644.70 513.50 643.87 514.84 636.63 525.42 C631.56 532.82 615.43 549.72 606.53 556.94 C593.37 567.63 577.52 577.06 565.00 581.67 C561.42 582.98 557.60 584.44 556.50 584.91 C547.85 588.62 519.67 593.44 510.14 592.83 C508.69 592.74 503.00 592.35 497.50 591.96 Z M462.02 380.75 C453.32 371.97 445.50 356.97 441.30 341.00 C438.78 331.40 438.54 328.97 438.55 312.50 C438.55 297.12 438.89 293.12 440.86 285.00 C445.02 267.89 455.44 249.79 466.68 240.14 C472.84 234.84 484.76 228.62 492.64 226.59 C501.38 224.33 517.71 224.50 527.24 226.93 C549.86 232.72 566.50 250.16 575.97 278.00 C583.02 298.74 582.63 328.33 575.01 350.48 C570.78 362.78 559.36 380.97 554.47 383.20 C552.58 384.06 551.54 383.93 549.49 382.58 C548.06 381.65 546.65 380.25 546.35 379.48 C546.06 378.71 547.70 373.99 550.00 368.99 C555.42 357.24 557.44 346.13 556.66 332.50 C555.65 315.05 550.32 300.85 540.92 290.58 C530.00 278.66 518.03 273.87 504.25 275.91 C494.14 277.41 488.60 280.33 480.46 288.47 C468.87 300.05 463.19 313.66 462.29 332.02 C461.59 346.31 463.41 356.29 469.04 369.10 C473.24 378.64 473.24 380.73 469.04 382.98 C466.19 384.50 465.53 384.29 462.02 380.75 Z"/></svg>
+        <div class="footer-word">Asian <span class="v">Value</span> Investor</div>
+      </div>
+      <p class="footer-tagline">Editorial finance from Asia, written for the desk that has to act on it.</p>
+    </div>
+    <div class="footer-legal">
+      <p>© 2026 Asian Value Investor Ltd.</p>
+      <p style="margin-top:4px">Not investment advice. Editorial only.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

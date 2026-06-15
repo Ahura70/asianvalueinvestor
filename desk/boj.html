@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reading the BOJ Between Meetings — Asian Value Investor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --avi-font-display: "Cormorant Garamond","EB Garamond",Georgia,serif;
+  --avi-font-text:    "EB Garamond",Georgia,Cambria,"Times New Roman",Times,serif;
+  --avi-blush:        #FFF5F7;
+  --avi-blush-deep:   #FFF2F4;
+  --avi-white:        #FFFFFF;
+  --avi-border:       #E2E8F0;
+  --avi-ink:          #121212;
+  --avi-slate-900:    #0F172A;
+  --avi-gray-700:     #374151;
+  --avi-gray-600:     #4B5563;
+  --avi-gray-500:     #6B7280;
+  --avi-copper:       #D4A373;
+  --avi-copper-dark:  #A07855;
+  --avi-positive:     #15803D;
+  --avi-negative:     #B91C1C;
+  --avi-flat:         #6B7280;
+  --avi-paper:        #F6F0E6;
+  --avi-rule:         #D8CCBE;
+  --avi-rust:         #8B2E14;
+  --avi-gold:         #B8881E;
+  --avi-navy:         #1C2540;
+  --avi-muted:        #7A6E62;
+  --avi-radius-nav:   8px;
+  --avi-radius-pill:  999px;
+  --avi-radius-card:  6px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--avi-font-text);background:var(--avi-blush);color:var(--avi-ink);-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+
+/* HEADER */
+.hdr{position:sticky;top:0;z-index:100;background:rgba(255,242,244,0.9);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--avi-border);}
+.hdr-inner{max-width:1200px;margin:0 auto;height:72px;padding:0 32px;display:flex;align-items:center;justify-content:space-between;}
+.lockup{display:flex;align-items:center;gap:12px;}
+.lockup-mark{height:36px;width:36px;flex-shrink:0;}
+.lockup-word{font-family:var(--avi-font-display);font-weight:500;font-size:24px;line-height:1;color:var(--avi-ink);word-spacing:.14em;white-space:nowrap;letter-spacing:-.2px;}
+.lockup-word .v{color:var(--avi-slate-900);}
+.hdr-nav{display:flex;align-items:center;gap:28px;}
+.hdr-nav a{font-family:var(--avi-font-text);font-size:16px;color:var(--avi-gray-600);}
+.hdr-nav a.active{color:var(--avi-ink);font-weight:500;}
+.hdr-nav a:hover{color:var(--avi-copper-dark);}
+.btn-nav{font-family:var(--avi-font-text);font-size:14px;background:var(--avi-slate-900);color:var(--avi-blush);border:none;border-radius:var(--avi-radius-nav);padding:9px 20px;cursor:pointer;}
+
+/* INDEX BAR */
+.idxbar{background:var(--avi-blush-deep);border-bottom:1px solid var(--avi-border);}
+.idxbar-inner{max-width:1200px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;gap:32px;overflow:hidden;}
+.idx-label{font-family:var(--avi-font-text);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--avi-gray-500);font-weight:500;white-space:nowrap;flex-shrink:0;}
+.idx-list{display:flex;gap:32px;overflow:hidden;}
+.idx-cell{flex-shrink:0;}
+.idx-name{font-family:var(--avi-font-text);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--avi-gray-500);margin-bottom:3px;}
+.idx-row{display:flex;align-items:baseline;gap:8px;}
+.idx-val{font-family:var(--avi-font-text);font-size:16px;color:var(--avi-ink);font-feature-settings:"tnum" 1,"lnum" 1;}
+.delta{font-size:12px;white-space:nowrap;}
+.pos{color:var(--avi-positive);}
+.neg{color:var(--avi-negative);}
+.zero{color:var(--avi-flat);}
+
+/* ARTICLE HEADER */
+.article-hdr{max-width:740px;margin:0 auto;padding:56px 32px 40px;}
+.eyebrow{font-family:var(--avi-font-text);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--avi-gray-500);font-weight:500;display:block;margin-bottom:16px;}
+.article-h1{font-family:var(--avi-font-display);font-weight:500;font-size:48px;line-height:1.07;letter-spacing:-1px;color:var(--avi-ink);margin-bottom:18px;text-wrap:pretty;}
+.article-dek{font-family:var(--avi-font-text);font-size:20px;line-height:1.6;color:var(--avi-gray-700);margin-bottom:24px;font-style:italic;}
+.article-meta{display:flex;align-items:center;gap:20px;padding-top:20px;border-top:1px solid var(--avi-border);}
+.article-byline{font-family:var(--avi-font-text);font-size:14px;color:var(--avi-ink);font-weight:500;}
+.article-date{font-family:var(--avi-font-text);font-size:13px;color:var(--avi-gray-500);}
+.article-read{font-family:var(--avi-font-text);font-size:13px;color:var(--avi-gray-500);}
+
+/* ARTICLE BODY */
+.article-body{max-width:740px;margin:0 auto;padding:0 32px 56px;}
+.article-body p{font-family:var(--avi-font-text);font-size:19px;line-height:1.75;color:var(--avi-ink);margin-bottom:28px;}
+.article-body h2{font-family:var(--avi-font-display);font-size:28px;font-weight:500;color:var(--avi-ink);margin:44px 0 16px;letter-spacing:-.3px;line-height:1.2;}
+.article-body .inference{font-size:16px;line-height:1.65;color:var(--avi-gray-600);font-style:italic;border-left:2px solid var(--avi-rule);padding-left:20px;margin:28px 0;}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px;}
+.chip{display:inline-flex;align-items:center;padding:3px 12px;border:1px solid var(--avi-border);border-radius:var(--avi-radius-pill);font-size:12px;color:var(--avi-gray-700);background:var(--avi-white);font-family:var(--avi-font-text);}
+.chip-desk{border-color:var(--avi-copper);color:var(--avi-copper-dark);}
+
+/* SIGNAL BOX */
+.signal-box{background:var(--avi-paper);border:1px solid var(--avi-rule);border-radius:var(--avi-radius-card);padding:28px 32px;margin:36px 0;}
+.signal-box-label{font-family:var(--avi-font-text);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--avi-gold);font-weight:500;margin-bottom:16px;display:block;}
+.signal-row{display:flex;gap:24px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid rgba(216,204,190,0.5);}
+.signal-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.signal-num{font-family:var(--avi-font-display);font-size:36px;font-weight:500;color:var(--avi-rust);line-height:1;flex-shrink:0;width:80px;}
+.signal-text .signal-title{font-family:var(--avi-font-text);font-size:15px;font-weight:500;color:var(--avi-ink);margin-bottom:4px;}
+.signal-text .signal-body{font-family:var(--avi-font-text);font-size:14px;color:var(--avi-gray-600);line-height:1.6;}
+.signal-text .signal-data{font-family:var(--avi-font-text);font-size:13px;color:var(--avi-rust);font-feature-settings:"tnum" 1,"lnum" 1;margin-top:4px;}
+
+/* DIVIDER */
+.article-divider{max-width:740px;margin:0 auto;padding:0 32px;border:none;border-top:1px solid var(--avi-border);margin-bottom:0;}
+
+/* RELATED */
+.related{background:var(--avi-blush-deep);border-top:1px solid var(--avi-border);padding:48px 32px;}
+.related-inner{max-width:1200px;margin:0 auto;}
+.related-head{font-family:var(--avi-font-display);font-size:22px;font-weight:500;color:var(--avi-ink);margin-bottom:24px;border-bottom:1px solid var(--avi-border);padding-bottom:14px;}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.rcard{background:var(--avi-white);border:1px solid var(--avi-border);border-radius:var(--avi-radius-card);padding:24px;}
+.rcard .eyebrow{margin-bottom:8px;}
+.rcard-h{font-family:var(--avi-font-display);font-size:20px;font-weight:500;line-height:1.25;color:var(--avi-ink);margin-bottom:10px;}
+.rcard-teaser{font-family:var(--avi-font-text);font-size:14px;line-height:1.6;color:var(--avi-gray-600);margin-bottom:14px;}
+.avi-link{font-family:var(--avi-font-text);color:var(--avi-copper-dark);text-decoration:underline;text-underline-offset:2px;font-size:14px;}
+
+/* PAYWALL STRIP */
+.paywall-strip{background:var(--avi-slate-900);border-top:2px solid var(--avi-copper);padding:40px 32px;text-align:center;}
+.paywall-strip-inner{max-width:560px;margin:0 auto;}
+.paywall-strip h3{font-family:var(--avi-font-display);font-size:28px;font-weight:500;color:var(--avi-blush);margin-bottom:10px;}
+.paywall-strip p{font-family:var(--avi-font-text);font-size:16px;color:rgba(255,245,247,0.7);line-height:1.6;margin-bottom:24px;}
+.btn-copper{font-family:var(--avi-font-text);font-size:15px;background:var(--avi-copper);color:var(--avi-slate-900);border:none;border-radius:var(--avi-radius-nav);padding:12px 28px;cursor:pointer;font-weight:500;}
+
+/* FOOTER */
+.footer{background:var(--avi-white);border-top:1px solid var(--avi-border);}
+.footer-inner{max-width:1200px;margin:0 auto;padding:40px 32px 24px;display:flex;justify-content:space-between;align-items:flex-start;gap:40px;}
+.footer-brand .footer-lockup{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+.footer-mark{height:32px;width:32px;}
+.footer-word{font-family:var(--avi-font-display);font-weight:500;font-size:19px;line-height:1;color:var(--avi-ink);word-spacing:.14em;white-space:nowrap;}
+.footer-word .v{color:var(--avi-slate-900);}
+.footer-tagline{font-family:var(--avi-font-text);font-size:14px;font-style:italic;color:var(--avi-gray-600);line-height:1.6;max-width:280px;margin-top:6px;}
+.footer-legal{font-family:var(--avi-font-text);font-size:12px;color:var(--avi-gray-500);text-align:right;padding-top:4px;}
+
+@media(max-width:768px){
+  .article-h1{font-size:34px;}
+  .article-body p{font-size:17px;}
+  .related-grid{grid-template-columns:1fr;}
+  .hdr-nav a:not(.btn-nav){display:none;}
+  .footer-inner{flex-direction:column;}
+  .signal-row{flex-direction:column;gap:8px;}
+  .signal-num{width:auto;}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-inner">
+    <a class="lockup" href="/">
+      <svg class="lockup-mark" viewBox="0 0 1024 1024"><path fill="#121212" fill-rule="evenodd" d="M341.17 792.50 C323.71 789.18 307.68 781.30 295.99 770.31 C277.79 753.19 269.80 733.67 269.83 706.43 C269.84 691.20 272.00 681.89 279.17 666.12 C286.69 649.58 302.23 633.88 318.34 626.55 C340.55 616.43 364.54 617.27 389.75 629.04 C395.31 631.63 396.00 632.28 396.00 634.86 C396.00 639.64 394.21 640.30 383.27 639.55 C362.61 638.13 345.99 643.24 332.70 655.08 C327.27 659.92 320.03 670.10 318.52 675.00 C318.10 676.38 317.42 677.95 317.01 678.50 C316.06 679.77 314.30 687.97 313.55 694.57 C312.78 701.37 315.18 714.45 318.34 720.68 C326.40 736.58 346.10 743.08 372.39 738.49 C388.62 735.66 384.77 737.43 526.00 667.74 C593.38 634.49 603.36 629.83 615.50 625.97 C632.27 620.65 635.65 620.00 649.92 619.35 C675.52 618.18 696.82 623.22 713.50 634.39 C741.86 653.37 755.58 689.29 747.94 724.56 C739.78 762.22 712.80 788.72 678.23 793.04 C663.39 794.89 646.02 791.72 631.55 784.51 C624.86 781.18 623.45 780.06 623.20 777.88 C622.70 773.59 625.39 771.77 630.87 772.69 C638.40 773.94 654.98 773.34 661.82 771.55 C680.78 766.62 696.16 751.88 704.16 731.00 C705.03 728.72 705.50 722.96 705.50 714.50 C705.50 702.05 705.37 701.22 702.42 695.00 C694.82 678.96 681.12 672.17 658.61 673.28 C639.66 674.22 632.30 676.92 584.34 700.58 C561.33 711.94 532.83 725.96 521.00 731.74 C509.18 737.53 485.32 749.24 468.00 757.76 C412.06 785.27 407.80 787.09 389.67 791.18 C377.81 793.85 351.97 794.56 341.17 792.50 Z M497.50 591.96 C476.26 590.47 462.36 586.36 439.50 574.84 C400.34 555.10 368.14 515.49 357.92 474.50 C348.47 436.57 352.62 401.45 370.72 366.18 C376.81 354.31 387.38 338.08 390.85 335.25 C394.39 332.37 400.00 335.15 400.00 339.79 C400.00 341.88 397.42 349.22 394.38 355.80 C389.26 366.88 385.03 384.66 383.48 401.59 C382.69 410.25 384.38 425.26 387.58 438.00 C395.68 470.20 422.85 500.91 458.14 517.75 C476.93 526.72 490.94 530.00 510.44 530.00 C526.38 530.00 534.22 528.54 549.50 522.71 C594.21 505.68 624.86 471.98 633.40 430.50 C638.51 405.66 634.96 379.85 622.48 351.00 C618.20 341.10 617.92 338.29 620.99 335.81 C625.89 331.84 627.92 333.39 638.18 349.00 C658.28 379.54 667.20 410.53 665.68 444.50 C664.65 467.39 659.93 484.44 648.63 506.00 C644.70 513.50 643.87 514.84 636.63 525.42 C631.56 532.82 615.43 549.72 606.53 556.94 C593.37 567.63 577.52 577.06 565.00 581.67 C561.42 582.98 557.60 584.44 556.50 584.91 C547.85 588.62 519.67 593.44 510.14 592.83 C508.69 592.74 503.00 592.35 497.50 591.96 Z M462.02 380.75 C453.32 371.97 445.50 356.97 441.30 341.00 C438.78 331.40 438.54 328.97 438.55 312.50 C438.55 297.12 438.89 293.12 440.86 285.00 C445.02 267.89 455.44 249.79 466.68 240.14 C472.84 234.84 484.76 228.62 492.64 226.59 C501.38 224.33 517.71 224.50 527.24 226.93 C549.86 232.72 566.50 250.16 575.97 278.00 C583.02 298.74 582.63 328.33 575.01 350.48 C570.78 362.78 559.36 380.97 554.47 383.20 C552.58 384.06 551.54 383.93 549.49 382.58 C548.06 381.65 546.65 380.25 546.35 379.48 C546.06 378.71 547.70 373.99 550.00 368.99 C555.42 357.24 557.44 346.13 556.66 332.50 C555.65 315.05 550.32 300.85 540.92 290.58 C530.00 278.66 518.03 273.87 504.25 275.91 C494.14 277.41 488.60 280.33 480.46 288.47 C468.87 300.05 463.19 313.66 462.29 332.02 C461.59 346.31 463.41 356.29 469.04 369.10 C473.24 378.64 473.24 380.73 469.04 382.98 C466.19 384.50 465.53 384.29 462.02 380.75 Z"/></svg>
+      <span class="lockup-word">Asian <span class="v">Value</span> Investor</span>
+    </a>
+    <nav class="hdr-nav">
+      <a href="/">The Brief</a>
+      <a href="#" class="active">Research</a>
+      <a href="#">Credit</a>
+      <a href="/about.html">About</a>
+      <button class="btn-nav" onclick="location.href='/subscribe.html'">Sign in</button>
+    </nav>
+  </div>
+</header>
+
+<div class="idxbar">
+  <div class="idxbar-inner">
+    <div class="idx-label">Asia &nbsp;·&nbsp; Open</div>
+    <ol class="idx-list">
+      <li class="idx-cell"><div class="idx-name">Hang Seng</div><div class="idx-row"><span class="idx-val">19,427</span><span class="delta pos">▲ +0.84%</span></div></li>
+      <li class="idx-cell"><div class="idx-name">Nikkei 225</div><div class="idx-row"><span class="idx-val">38,604</span><span class="delta neg">▼ −0.31%</span></div></li>
+      <li class="idx-cell"><div class="idx-name">STI</div><div class="idx-row"><span class="idx-val">3,388</span><span class="delta pos">▲ +0.12%</span></div></li>
+      <li class="idx-cell"><div class="idx-name">CSI 300</div><div class="idx-row"><span class="idx-val">3,820</span><span class="delta zero">— —</span></div></li>
+      <li class="idx-cell"><div class="idx-name">Kospi</div><div class="idx-row"><span class="idx-val">2,656</span><span class="delta pos">▲ +0.47%</span></div></li>
+    </ol>
+  </div>
+</div>
+
+<article>
+  <div class="article-hdr">
+    <span class="eyebrow">Desk Note · Japan · 2 June 2026</span>
+    <h1 class="article-h1">Reading the BOJ Between Meetings.</h1>
+    <p class="article-dek">Three signals from May data that did not appear in the press conference. The July Monetary Policy Meeting is more live than the 28% consensus probability implies.</p>
+    <div class="article-meta">
+      <span class="article-byline">By the AVI Desk</span>
+      <span class="article-date">2 June 2026</span>
+      <span class="article-read">8 min read</span>
+    </div>
+  </div>
+
+  <div class="article-body">
+    <div class="chip-row">
+      <span class="chip chip-desk">Desk Note</span>
+      <span class="chip">Japan</span>
+      <span class="chip">Macro</span>
+      <span class="chip">Rates</span>
+    </div>
+
+    <p>The Bank of Japan held its policy rate at 0.50% at the May Monetary Policy Meeting and Governor Kazuo Ueda offered no forward guidance beyond the usual conditional language. The market read it as a hold signal and moved on. The overnight index swap market, as of the June 2 close, priced July as a 28% probability of a 15–25bp hike. The desk thinks that number is low. Three pieces of May data came out after the MPM that change the read.</p>
+
+    <p>This is a working note, not a rate prediction. The desk does not forecast central bank decisions. What follows is a reading of available data that market consensus appears to be underweighting. If May CPI, released June 21, confirms what the wage and services inflation data are already suggesting, the July 31 MPM will be a genuine two-way meeting.</p>
+
+    <div class="signal-box">
+      <span class="signal-box-label">Three Signals From May Data</span>
+      <div class="signal-row">
+        <div class="signal-num">01</div>
+        <div class="signal-text">
+          <div class="signal-title">Wage growth: fourth consecutive print above 4%</div>
+          <div class="signal-body">May's Rengo negotiated wage data showed a 4.2% year-on-year increase, the third consecutive reading above the 4% threshold the BOJ has described as consistent with sustainably hitting its 2% inflation target. Base pay, which excludes bonuses, rose 3.1% — the highest in the data series, which extends to 1991.</div>
+          <div class="signal-data">Negotiated wages +4.2% yoy · Base pay +3.1% yoy · Prev. BOJ threshold: "above 3.5%"</div>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num">02</div>
+        <div class="signal-text">
+          <div class="signal-title">Services CPI: fourth straight month at 2.4%</div>
+          <div class="signal-body">Core-core CPI — which excludes fresh food and energy — came in at 2.4% in April (the most recent available print) for the fourth consecutive month. Services-specific CPI, which the BOJ tracks most closely because it reflects domestic cost pressures rather than imported inflation, was 2.3%. The BOJ's stated 2% target applies to headline CPI; services at 2.3% suggests the domestic price mechanism is running independently of energy inputs.</div>
+          <div class="signal-data">Core-core CPI +2.4% yoy · Services CPI +2.3% yoy · Target: 2.0%</div>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num">03</div>
+        <div class="signal-text">
+          <div class="signal-title">JGB 10yr at 1.12% — above the de facto YCC ceiling</div>
+          <div class="signal-body">The 10-year JGB yield closed at 1.12% on May 30, the highest close since the BOJ abandoned its 1.0% yield curve control ceiling in December 2023. The BOJ is no longer operating YCC but still conducts rinban operations — scheduled JGB purchases — that in practice have capped long-end yields. A 10yr yield above 1.10% has historically preceded BOJ communication shifts. The December 2022 YCC tweak was announced 19 days after the 10yr first breached 0.25%.</div>
+          <div class="signal-data">10yr JGB: 1.12% · Previous YCC ceiling (abandoned): 1.00% · USD/JPY: 152.40</div>
+        </div>
+      </div>
+    </div>
+
+    <h2>What the May press conference did not say</h2>
+
+    <p>Ueda said in May that the BOJ would "carefully monitor" economic data before acting and that "uncertainty remains elevated." Both phrases are accurate and uninformative. They have appeared in every BOJ press conference statement since March 2024 and carry no predictive signal on their own. The relevant question is not what the press conference said but what the meeting minutes said — those are released eight weeks after each MPM, so the May meeting minutes will arrive in mid-July, after the July 31 decision.</p>
+
+    <p>The desk watches a different channel for BOJ communication: the Tankan survey and the monthly Economic Assessment published by the Cabinet Office. The June Tankan, released July 1, will be the last major data point before the July 31 MPM. If large manufacturers' sentiment holds above +10 (it was +13 in March, the most recent reading) and services sentiment remains positive, the BOJ will have the domestic economic cover to move. The constraint has been export competitiveness, which weakens with a stronger yen. The current USD/JPY of 152.40 gives the BOJ roughly ¥8–10 of yen-strengthening room before it starts hearing complaints from Keidanren.</p>
+
+    <h2>The yen and the carry trade feedback loop</h2>
+
+    <p>A 15bp BOJ hike in July would, in the desk's reading, produce roughly ¥2–3 of yen strengthening from current levels in the immediate 24-hour window — so a move from 152.40 to approximately 149–150. The actual effect depends on positioning, which is difficult to read precisely. The CFTC weekly commitment of traders report shows net speculative short yen positions at approximately 85,000 contracts as of the latest print, below the 2024 peak of 182,000 contracts but still a meaningful outstanding short that would need to cover on a hawkish surprise.</p>
+
+    <p>The carry trade running through Tokyo is different from the one running through Hong Kong. HKMA interventions affect the Aggregate Balance directly and mechanically. A BOJ rate hike affects the funding cost for yen-denominated carry trades globally. The unwind of the yen carry trade in August 2024 — when the BOJ hiked 15bp to 0.25% — produced a 12% Nikkei 225 drawdown in four trading sessions and sent the VIX to 65. That move was amplified by extreme positioning, which does not exist to the same degree today.</p>
+
+    <p class="inference">[Inference] The desk's working read is that a July hike is a 40–55% probability if May CPI (June 21) comes in at or above 2.3% core-core. This is a range, not a number. The desk has held this view since the May wage data was published. It will be updated after the June Tankan on July 1. This is the desk's reading of available signals, not investment advice or a rate forecast.</p>
+
+    <h2>What a July hold means</h2>
+
+    <p>A hold in July does not remove the tightening risk. It moves it to September, where the setup is the same but with an additional quarter of data. The BOJ is on a path. Its own Outlook Report, published in April, projected CPI at 2.2% for FY2026 and 2.0% for FY2027. Those projections were conditional on the 2024 rate path the BOJ had outlined. The question for the desk is not whether the BOJ hikes, but when — and whether July or September changes the trade.</p>
+
+    <p>For JGB holders: a 15bp hike would push the 10yr yield to approximately 1.20–1.25%, assuming a parallel shift. Duration risk at those levels is manageable for domestic holders, most of whom carry JGBs to maturity. For foreign holders running leveraged positions, the mark-to-market moves more. For Japanese equity: a stronger yen hurts exporters, and the Nikkei's composition is approximately 35% export-exposed manufacturing. The effect is not symmetric across sectors. Domestic consumer names, financials, and real estate investment trusts benefit from rate normalisation at the margin.</p>
+  </div>
+</article>
+
+<!-- PAYWALL STRIP -->
+<div class="paywall-strip">
+  <div class="paywall-strip-inner">
+    <h3>This is a subscriber desk note.</h3>
+    <p>Desk notes include the full positioning read, trade implications, and the desk's watch list for the reporting period. Available to Subscriber and Premium members.</p>
+    <button class="btn-copper" onclick="location.href='/subscribe.html'">Subscribe to read →</button>
+  </div>
+</div>
+
+<!-- RELATED -->
+<div class="related">
+  <div class="related-inner">
+    <div class="related-head">Related briefs</div>
+    <div class="related-grid">
+      <div class="rcard">
+        <span class="eyebrow">Research Note</span>
+        <div class="rcard-h">The Asia credit map, refreshed for the new rate regime.</div>
+        <p class="rcard-teaser">Asia IG spreads widened an average 28bp in Q2. Fourteen names now trading above 300bp OAS. Where the curves moved and who priced primary.</p>
+        <a class="avi-link" href="/research/credit-map.html">Read →</a>
+      </div>
+      <div class="rcard">
+        <span class="eyebrow">Brief · Macro</span>
+        <div class="rcard-h">HKMA sells US$8.4bn in eight sessions to defend the peg.</div>
+        <p class="rcard-teaser">Six interventions in eight sessions. The Aggregate Balance at its lowest since November 2019. What it reveals about the carry trade.</p>
+        <a class="avi-link" href="/briefs/hkma-peg.html">Read →</a>
+      </div>
+      <div class="rcard">
+        <span class="eyebrow">Invited Memo</span>
+        <div class="rcard-h">Singapore family-office allocation, mid-cycle.</div>
+        <p class="rcard-teaser">Cash at 11%, IG credit 32%, public equity 28%. A working allocation from a Singapore single-family office. Not a recommendation.</p>
+        <a class="avi-link" href="/memo/singfo.html">Read →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-lockup">
+        <svg class="footer-mark" viewBox="0 0 1024 1024"><path fill="#121212" fill-rule="evenodd" d="M341.17 792.50 C323.71 789.18 307.68 781.30 295.99 770.31 C277.79 753.19 269.80 733.67 269.83 706.43 C269.84 691.20 272.00 681.89 279.17 666.12 C286.69 649.58 302.23 633.88 318.34 626.55 C340.55 616.43 364.54 617.27 389.75 629.04 C395.31 631.63 396.00 632.28 396.00 634.86 C396.00 639.64 394.21 640.30 383.27 639.55 C362.61 638.13 345.99 643.24 332.70 655.08 C327.27 659.92 320.03 670.10 318.52 675.00 C318.10 676.38 317.42 677.95 317.01 678.50 C316.06 679.77 314.30 687.97 313.55 694.57 C312.78 701.37 315.18 714.45 318.34 720.68 C326.40 736.58 346.10 743.08 372.39 738.49 C388.62 735.66 384.77 737.43 526.00 667.74 C593.38 634.49 603.36 629.83 615.50 625.97 C632.27 620.65 635.65 620.00 649.92 619.35 C675.52 618.18 696.82 623.22 713.50 634.39 C741.86 653.37 755.58 689.29 747.94 724.56 C739.78 762.22 712.80 788.72 678.23 793.04 C663.39 794.89 646.02 791.72 631.55 784.51 C624.86 781.18 623.45 780.06 623.20 777.88 C622.70 773.59 625.39 771.77 630.87 772.69 C638.40 773.94 654.98 773.34 661.82 771.55 C680.78 766.62 696.16 751.88 704.16 731.00 C705.03 728.72 705.50 722.96 705.50 714.50 C705.50 702.05 705.37 701.22 702.42 695.00 C694.82 678.96 681.12 672.17 658.61 673.28 C639.66 674.22 632.30 676.92 584.34 700.58 C561.33 711.94 532.83 725.96 521.00 731.74 C509.18 737.53 485.32 749.24 468.00 757.76 C412.06 785.27 407.80 787.09 389.67 791.18 C377.81 793.85 351.97 794.56 341.17 792.50 Z M497.50 591.96 C476.26 590.47 462.36 586.36 439.50 574.84 C400.34 555.10 368.14 515.49 357.92 474.50 C348.47 436.57 352.62 401.45 370.72 366.18 C376.81 354.31 387.38 338.08 390.85 335.25 C394.39 332.37 400.00 335.15 400.00 339.79 C400.00 341.88 397.42 349.22 394.38 355.80 C389.26 366.88 385.03 384.66 383.48 401.59 C382.69 410.25 384.38 425.26 387.58 438.00 C395.68 470.20 422.85 500.91 458.14 517.75 C476.93 526.72 490.94 530.00 510.44 530.00 C526.38 530.00 534.22 528.54 549.50 522.71 C594.21 505.68 624.86 471.98 633.40 430.50 C638.51 405.66 634.96 379.85 622.48 351.00 C618.20 341.10 617.92 338.29 620.99 335.81 C625.89 331.84 627.92 333.39 638.18 349.00 C658.28 379.54 667.20 410.53 665.68 444.50 C664.65 467.39 659.93 484.44 648.63 506.00 C644.70 513.50 643.87 514.84 636.63 525.42 C631.56 532.82 615.43 549.72 606.53 556.94 C593.37 567.63 577.52 577.06 565.00 581.67 C561.42 582.98 557.60 584.44 556.50 584.91 C547.85 588.62 519.67 593.44 510.14 592.83 C508.69 592.74 503.00 592.35 497.50 591.96 Z M462.02 380.75 C453.32 371.97 445.50 356.97 441.30 341.00 C438.78 331.40 438.54 328.97 438.55 312.50 C438.55 297.12 438.89 293.12 440.86 285.00 C445.02 267.89 455.44 249.79 466.68 240.14 C472.84 234.84 484.76 228.62 492.64 226.59 C501.38 224.33 517.71 224.50 527.24 226.93 C549.86 232.72 566.50 250.16 575.97 278.00 C583.02 298.74 582.63 328.33 575.01 350.48 C570.78 362.78 559.36 380.97 554.47 383.20 C552.58 384.06 551.54 383.93 549.49 382.58 C548.06 381.65 546.65 380.25 546.35 379.48 C546.06 378.71 547.70 373.99 550.00 368.99 C555.42 357.24 557.44 346.13 556.66 332.50 C555.65 315.05 550.32 300.85 540.92 290.58 C530.00 278.66 518.03 273.87 504.25 275.91 C494.14 277.41 488.60 280.33 480.46 288.47 C468.87 300.05 463.19 313.66 462.29 332.02 C461.59 346.31 463.41 356.29 469.04 369.10 C473.24 378.64 473.24 380.73 469.04 382.98 C466.19 384.50 465.53 384.29 462.02 380.75 Z"/></svg>
+        <div class="footer-word">Asian <span class="v">Value</span> Investor</div>
+      </div>
+      <p class="footer-tagline">Editorial finance from Asia, written for the desk that has to act on it.</p>
+    </div>
+    <div class="footer-legal">
+      <div>© 2026 Asian Value Investor Ltd. All rights reserved.</div>
+      <div>Not investment advice. Editorial only.</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
